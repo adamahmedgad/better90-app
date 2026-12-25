@@ -1,0 +1,1381 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Better 90</title><link rel="stylesheet" href="tokens.css"><meta name="theme-color" content="#14264A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><style>html{width:100%;min-height:100%;background:#101214}body{margin:0;width:100%;min-height:100%;background:#101214;display:flex;justify-content:center}#root{width:100%;max-width:480px;min-width:0}
+.app,.app *{box-sizing:border-box}
+.app{font-family:-apple-system,'SF Pro Text','SF Pro Display',Inter,system-ui,sans-serif;color:#F5F5F5;-webkit-font-smoothing:antialiased;font-size:15px;line-height:20px}
+@media (prefers-reduced-motion:reduce){.app *, .app *::before, .app *::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
+.app button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.app :focus-visible{outline:2px solid #D5F76B;outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.cap{font-size:13px;line-height:18px;color:#9CA3AF}
+.lbl{font-size:13px;line-height:18px;color:#9CA3AF;font-weight:500}
+.screen{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.card{background:#1A1D21;border-radius:20px}
+.grp{background:#1A1D21;border-radius:14px;overflow:hidden}
+.row{appearance:none;border:0;width:100%;background:transparent;color:#F5F5F5;display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;text-align:left;font-size:16px;position:relative}
+.row + .row::before{content:'';position:absolute;left:16px;right:0;top:0;height:1px;background:#2A2E33}
+.row .val{margin-left:auto;color:#9CA3AF;font-size:15px;display:flex;align-items:center;gap:6px}
+.row.red{color:#FF6B5E}
+.btn{appearance:none;border:0;border-radius:14px;min-height:52px;padding:0 20px;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.bp{background:#D5F76B;color:#101214}
+.bp:active{background:#C3E655}
+.bs{background:#22262A;color:#F5F5F5}
+.bs:active{background:#2B3035}
+.bd{background:#3A1F1C;color:#FF8A7E}
+.sm{min-height:40px;font-size:15px;border-radius:12px;padding:0 14px;width:auto}
+.lnk{appearance:none;border:0;background:transparent;color:#D5F76B;font-size:15px;font-weight:500;min-height:44px;padding:0 4px}
+.lnk.mute{color:#9CA3AF}
+.ib{appearance:none;border:0;width:40px;height:40px;border-radius:20px;background:#1A1D21;color:#F5F5F5;display:flex;align-items:center;justify-content:center;flex:none}
+.chip{appearance:none;border:0;background:#22262A;color:#F5F5F5;height:40px;padding:0 14px;border-radius:999px;font-size:15px;font-weight:500;white-space:nowrap;flex:none}
+.chip.on{background:#D5F76B;color:#101214}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600;background:#22262A;color:#C9CED6;white-space:nowrap}
+.tag.lime{background:rgba(213,247,107,.14);color:#D5F76B}
+.tag.amber{background:rgba(242,184,75,.14);color:#F2B84B}
+.tag.demo{background:transparent;border:1px dashed #5B616A;color:#9CA3AF}
+.photo{flex:none;border-radius:12px;background:#22262A;overflow:hidden;display:flex;align-items:center;justify-content:center;border:0;padding:0;color:#9CA3AF}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.addph{flex-direction:column;gap:2px;border:1px dashed #3A3F46;background:transparent;font-size:10px;line-height:12px;font-weight:600;text-align:center}
+.sw{appearance:none;border:0;width:51px;height:31px;border-radius:16px;background:#39393D;position:relative;flex:none;padding:0}
+.sw span{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:left .2s}
+.sw.on{background:#D5F76B}
+.sw.on span{left:22px}
+.rir{appearance:none;border:0;flex:1;height:44px;border-radius:10px;background:#22262A;color:#F5F5F5;font-size:16px;font-weight:600}
+.rir.on{background:#D5F76B;color:#101214}
+.step{appearance:none;border:0;width:44px;height:48px;border-radius:12px;background:#22262A;color:#F5F5F5;font-size:22px;flex:none}
+.numin{width:100%;min-width:0;background:#22262A;border:0;border-radius:12px;height:48px;color:#F5F5F5;text-align:center;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;outline:none;font-family:inherit}
+.numin:focus{box-shadow:inset 0 0 0 2px #D5F76B}
+.numin::placeholder{color:#5B616A}
+.txtin{width:100%;background:#22262A;border:0;border-radius:12px;min-height:48px;padding:0 14px;color:#F5F5F5;font-size:16px;font-family:inherit;outline:none}
+.txtin:focus{box-shadow:inset 0 0 0 2px #D5F76B}
+.seg{flex:1;height:4px;border-radius:2px;background:#30343A}
+.seg.done{background:#D5F76B}
+.seg.cur{background:#F5F5F5}
+.seg.part{background:#7C8F3E}
+.setrow{appearance:none;border:0;width:100%;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;background:transparent;color:#F5F5F5;text-align:left;font-size:15px}
+.setrow.done{background:#1A1D21}
+.setrow.fut{color:#6B717A}
+.setrow.skip{color:#9CA3AF;text-decoration:line-through}
+.chk{width:22px;height:22px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center}
+.nav{position:absolute;left:0;right:0;bottom:0;background:rgba(16,18,20,.94);backdrop-filter:blur(20px);border-top:1px solid #22262A;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 8px max(10px,env(safe-area-inset-bottom));z-index:5}
+.navb{appearance:none;border:0;background:transparent;color:#8B9199;display:flex;flex-direction:column;align-items:center;gap:3px;height:48px;justify-content:center;font-size:10px;font-weight:500}
+.navb.on{color:#D5F76B}
+.slot{flex:1;height:58px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:20;display:flex;flex-direction:column;justify-content:flex-end}
+.sheet{background:#1A1D21;border-radius:22px 22px 0 0;padding:8px 20px 34px;max-height:88%;overflow-y:auto;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}
+.grab{width:36px;height:5px;border-radius:3px;background:#3A3F46;align-self:center;margin-bottom:4px;flex:none}
+.restbar{position:absolute;left:8px;right:8px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:8;background:#22262A;border:1px solid #30343A;border-radius:16px;padding:8px;display:flex;align-items:center;gap:5px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.rest-ring{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:700;color:#d5f76b;position:relative}.rest-ring:before{content:"";position:absolute;inset:5px;background:#22262A;border-radius:50%}.rest-ring span{position:relative}.restbar .rb{appearance:none;border:0;background:#30343A;color:#F5F5F5;min-height:44px;padding:0 8px;border-radius:10px;font-size:13px;font-weight:600}
+.toast{position:absolute;left:20px;right:20px;top:58px;z-index:40;background:#F5F5F5;color:#101214;border-radius:14px;padding:12px 16px;font-size:14px;font-weight:600;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.jump{appearance:none;border:0;background:transparent;color:#F5F5F5;display:flex;gap:10px;width:100%;text-align:left;padding:9px 0;border-bottom:1px solid #262A2F;font-size:14px}
+.jump i{font-style:normal;color:#6B717A;width:22px;flex:none;font-variant-numeric:tabular-nums}
+
+@font-face{font-family:RedHatText;src:url('./assets/fonts/red-hat-text-latin-wght-normal.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:RedHatDisplay;src:url('./assets/fonts/red-hat-display-latin-wght-normal.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+html,body{background:#EDEFF3}.app{font-family:RedHatText,-apple-system,sans-serif;color:#161D29}.app h1,.app h2,.app h3{font-family:RedHatDisplay,sans-serif}
+.app .card,.app .grp,.app .sheet{background:#fff;color:#161D29;box-shadow:0 0 0 1px #D7DCE4}.app .card{border-radius:18px}.app .row{color:#161D29}.app .row+.row:before{background:#E5E8EE}.app .row .val,.app .cap,.app .lbl{color:#575E6B}.app .btn{border-radius:999px}.app .bp{background:#14264A;color:white}.app .bp:active{background:#0C1A36}.app .bs,.app .step,.app .numin,.app .txtin,.app .rir,.app .chip,.app .setrow.done{background:#DFE5F1;color:#161D29}.app .rir.on,.app .chip.on,.app .sw.on{background:#FF8463;color:#2E0B00}.app .lnk{color:#B53A16}.app .lnk.mute{color:#575E6B}.app .numin:focus,.app .txtin:focus{box-shadow:inset 0 0 0 2px #FF8463}.app .nav{background:#fff;border-color:#D7DCE4}.app .navb{color:#575E6B}.app .navb.on{color:#14264A}.app .photo{border-radius:50%}.app .home-hero{margin:-56px -16px 2px;padding:56px 16px 20px;background:#14264A;color:#fff}.app .home-hero .cap,.app .home-hero .lbl{color:#C9D5EB}.app .target-panel{background:#14264A;color:#fff;border:0!important}.app .target-panel .cap,.app .target-panel .lbl{color:#C9D5EB}.app .target-panel #target-label,.app .target-panel .lnk{color:#FF8463!important}.app .target-panel .lnk.mute{color:#fff!important}.app .target-panel svg line{stroke:#FF8463}.app .target-panel svg circle{fill:#FF8463}.app .restbar{background:#FF8463;border:0;color:#2E0B00}.app .restbar .rb{background:#fff;color:#14264A}.app .rest-ring:before{background:#FF8463}.app .rest-ring{color:#2E0B00}.app .workout-footer{background:#fff!important;border-color:#D7DCE4!important}.app .dim{background:#0C1526A6}.app .ib{background:#DFE5F1;color:#14264A}.app .tag{background:#E5E9F1;color:#373E4B}.app [style*="color: #F5F5F5"]:not(.home-hero *){color:#161D29!important}.app [style*="color: #C9CED6"]{color:#575E6B!important}
+.day-dots{display:grid;grid-template-columns:repeat(18,1fr);gap:5px;margin-top:8px}.day-dot{width:8px;height:8px;border-radius:50%;background:#344A76}.day-dot.past{background:#fff}.day-dot.today{background:#FF8463;transform:scale(1.35)}
+.app .step,.app .ib{min-width:44px;min-height:44px}.app.keyboard-open .workout-footer,.app.keyboard-open .restbar{display:none!important}
+.app .btn.sm,.app .lnk,.app .chip{min-height:44px!important}.app .sw{height:44px;background:transparent!important}.app .sw:before{content:'';position:absolute;left:0;right:0;top:6.5px;height:31px;border-radius:16px;background:#BAC2D1}.app .sw.on:before{background:#FF8463}.app .sw span{top:8.5px}
+.app .workout-head{background:#14264A;color:white}.app .workout-head .lnk{color:white}.app .workout-hero{background:#14264A;color:white;margin:-6px -16px 0;padding:8px 16px 16px;border-radius:0 0 24px 24px}.app .workout-hero .lbl,.app .workout-hero .cap{color:#C9D5EB}.app .workout-hero .lnk{color:#fff}.app .workout-hero .target-panel{box-shadow:none;padding:12px 0 0!important}.app .workout-hero #target-label{color:#FF8463!important}.app .workout-hero .ib{color:#C9D5EB!important}
+.app .workout-head .cap{color:#C9D5EB!important}.app .workout-hero [style*="color:#D5F76B"]{color:#FF8463!important}
+</style></head><body><div id="root"></div><template id="tpl">
+
+
+<div class="app" style="width: 100%; max-width: 480px; height: 100dvh; background: #EDEFF3; position: relative; overflow: hidden; display: flex; flex-direction: column">
+<sc-if value="{{ storageError }}"><div role="alert" style="position:absolute;top:0;left:0;right:0;z-index:60;background:#FCE6EC;color:#B01038;padding:12px"><strong>Changes could not be saved.</strong> {{ storageErrorText }}<div style="display:flex;gap:8px"><button class="btn bs" onClick="{{ retryStorage }}">Retry saving</button><button class="btn bs" onClick="{{ doBackup }}">Export backup</button></div></div></sc-if>
+
+<!-- ============ HOME ============ -->
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div class="screen">
+  <div class="scroll" style="padding: 56px 16px 110px; display: flex; flex-direction: column; gap: 12px">
+    <div class="home-hero">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <span class="lbl" style="letter-spacing: .06em; font-size: 14px; font-weight: 700; color: #F5F5F5">BETTER 90</span>
+      <span class="cap">{{ todayDate }}</span>
+    </div>
+    <h1 style="margin: 0 0 2px; font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em">Welcome back, Adam.</h1>
+    <div style="display: flex; flex-direction: column; gap: 8px; padding: 2px 2px 6px">
+      <div style="display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; font-size: 15px">
+        <span class="num" style="font-weight: 600">Day {{ dayNum }}</span><span class="cap">of 90</span>
+        <span class="cap">·</span><span class="num" style="font-weight: 600">Week {{ weekNum }}</span>
+        <span class="cap">·</span><span style="font-weight: 600">{{ phaseName }}</span>
+        <sc-if value="{{ demoOn }}" hint-placeholder-val="{{ true }}"><span class="tag demo" style="margin-left: auto">Demo data</span></sc-if>
+      </div>
+      <div class="day-dots" aria-label="90-day project progress"><sc-for list="{{ dayDots }}" as="dot"><span class="day-dot {{ dot.cls }}"></span></sc-for></div>
+      <div style="display:flex;justify-content:space-between;gap:8px" class="cap"><span>Rajab</span><span>Sha’ban</span><span>Ramadan</span></div>
+    </div>
+
+    </div>
+
+    <sc-if value="{{ resumeOn }}" hint-placeholder-val="{{ false }}">
+      <div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 1px rgba(213,247,107,.35)">
+        <span class="lbl" style="color: #D5F76B">Unfinished workout</span>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 24px; line-height: 30px; font-weight: 700">{{ resumeName }}</span>
+          <span class="cap num">{{ resumeMeta }}</span>
+        </div>
+        <button class="btn bp" onClick="{{ resumeWk }}">Resume workout</button>
+        <button class="lnk mute" style="align-self: center" onClick="{{ askDiscard }}">Discard this workout</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ nextOn }}" hint-placeholder-val="{{ true }}">
+      <div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; align-items: center; justify-content: space-between"><span class="lbl">{{ nextLabel }}</span><span class="tag">{{ nextPos }}</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em">{{ nextName }}</span>
+          <span style="font-size: 15px; color: #C9CED6">{{ nextEmph }}</span>
+          <span class="cap num">{{ nextMeta }}</span>
+        </div>
+        <button class="btn bp" onClick="{{ openNext }}">View workout</button>
+        <button class="lnk mute" style="align-self: center; font-size: 14px" onClick="{{ goTrain }}">Choose a different workout</button>
+        <button class="lnk mute" style="align-self:center" onClick="{{ skipWorkout }}">Skip workout</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ cycleTracked }}"><div class="card" style="padding:14px;display:flex;flex-direction:column;gap:6px"><span class="lbl">Cycle {{ trackedCycle }}</span><sc-for list="{{ cycleRows }}" as="slot"><span class="cap">{{ slot.label }}</span></sc-for><sc-if value="{{ cyclePrevious }}"><span class="cap">{{ cyclePrevious }}</span></sc-if></div></sc-if>
+
+    <sc-if value="{{ recoveryOn }}" hint-placeholder-val="{{ false }}">
+      <div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 8px">
+        <span class="lbl">Today</span>
+        <span style="font-size: 22px; line-height: 28px; font-weight: 700">Full recovery day</span>
+        <span class="cap">No cardio planned. Rest, eat well and sleep. Training continues with {{ nextName }}.</span>
+        <button class="lnk" style="align-self: flex-start; padding: 0" onClick="{{ undoRecovery }}">Undo</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ padelWarn }}" hint-placeholder-val="{{ false }}">
+      <div class="card" style="padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; background: #221E14">
+        <span style="color: #F2B84B; font-size: 18px; line-height: 20px">●</span>
+        <div style="display: flex; flex-direction: column; gap: 2px; flex: 1"><span style="font-weight: 600; font-size: 15px">Hard padel session logged.</span><span class="cap">Consider your recovery before lower-body training. Nothing has been changed.</span></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ cardioCardOn }}" hint-placeholder-val="{{ true }}">
+      <div class="card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center; justify-content: space-between"><span class="lbl">Cardio</span><sc-if value="{{ cardioDone }}" hint-placeholder-val="{{ false }}"><span class="tag lime">{{ cardioDoneTag }}</span></sc-if></div>
+        <div style="display: flex; flex-direction: column; gap: 3px">
+          <span style="font-size: 17px; font-weight: 600">{{ cardioTitle }}</span>
+          <span class="cap">{{ cardioSub }}</span>
+        </div>
+        <sc-if value="{{ cardioOpen }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; gap: 8px">
+            <button class="btn bs sm" style="flex: 1" onClick="{{ cardioMark }}">Mark done</button>
+            <button class="btn bs sm" style="flex: 1" onClick="{{ cardioSkip }}">Skip</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ cardioDone }}" hint-placeholder-val="{{ false }}"><button class="lnk mute" style="align-self: flex-start; padding: 0; min-height: 28px; font-size: 14px" onClick="{{ cardioUndo }}">Undo</button></sc-if>
+      </div>
+    </sc-if>
+
+    <div class="card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; justify-content: space-between"><span class="lbl">This week</span><span class="cap num">{{ weekCount }}</span></div>
+      <div style="display: flex; gap: 8px">
+        <sc-for list="{{ slots }}" as="s" hint-placeholder-count="4"><div class="slot" style="{{ s.style }}"><span>{{ s.code }}</span><span style="font-size: 10px; font-weight: 500; opacity: .8">{{ s.state }}</span></div></sc-for>
+      </div>
+      <span class="cap">Train on any days you like. Rest days are part of the plan.</span>
+    </div>
+
+    <div class="card" style="padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">Fasting today</span><span class="cap">{{ fastSub }}</span></div>
+        <button class="sw {{ fastCls }}" role="switch" aria-checked="{{ fastAria }}" aria-label="Fasting today" onClick="{{ toggleFast }}"><span></span></button>
+      </div>
+      <sc-if value="{{ fastOn }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; line-height: 19px; color: #D5F76B">Drink water once you can, and keep every set at RIR 2–3. Stop early if you feel dizzy.</span></sc-if>
+    </div>
+    <sc-if value="{{ recoveryOff }}" hint-placeholder-val="{{ true }}"><button class="lnk mute" style="align-self: center; font-size: 14px" onClick="{{ setRecovery }}">Make today a full recovery day</button></sc-if>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ TRAIN (workout selection) ============ -->
+<sc-if value="{{ isTrain }}" hint-placeholder-val="{{ false }}">
+<div class="screen">
+  <div class="scroll" style="padding: 56px 16px 110px; display: flex; flex-direction: column; gap: 14px">
+    <h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em">Train</h1>
+    <span class="cap" style="margin-top: -6px">Sessions follow the order Upper A → Lower A → Upper B → Lower B. You can pick any of them.</span>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{ tpls }}" as="t" hint-placeholder-count="4">
+        <button class="card" style="{{ t.style }}" onClick="{{ t.open }}">
+          <div style="display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0">
+            <div style="display: flex; gap: 8px; align-items: center"><span style="font-size: 19px; font-weight: 700">{{ t.name }}</span><sc-if value="{{ t.isNext }}" hint-placeholder-val="{{ false }}"><span class="tag lime">Up next</span></sc-if></div>
+            <span class="cap">{{ t.emph }}</span>
+            <span class="cap num">{{ t.meta }}</span>
+          </div>
+          <span style="color: #6B717A; font-size: 22px">›</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ OVERVIEW ============ -->
+<sc-if value="{{ isOverview }}" hint-placeholder-val="{{ false }}">
+<div class="screen">
+  <div style="padding: 52px 12px 6px; display: flex; align-items: center; gap: 8px">
+    <button class="lnk" style="font-size: 17px" onClick="{{ ovBack }}">‹ Back</button>
+  </div>
+  <div class="scroll" style="padding: 0 16px 120px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em">{{ ovName }}</h1>
+      <span style="color: #C9CED6">{{ ovEmph }}</span>
+      <span class="cap num">{{ ovMeta }}</span>
+    </div>
+    <div class="grp">
+      <button class="row" onClick="{{ toggleWarm }}" aria-expanded="{{ warmAria }}"><span style="font-weight: 600">Warm-up</span><span class="val">{{ warmHint }}</span></button>
+      <sc-if value="{{ warmOpen }}" hint-placeholder-val="{{ false }}"><div style="padding: 0 16px 14px; font-size: 14px; line-height: 20px; color: #C9CED6">About 5 minutes of easy movement. Before the first big exercise, do one light set of 10–12 reps and one moderate set of 5–8 reps. Warm-up sets are not logged.</div></sc-if>
+    </div>
+    <div style="display: flex; flex-direction: column">
+      <sc-for list="{{ ovList }}" as="e" hint-placeholder-count="7">
+        <div style="display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid #1F2226">
+          <sc-if value="{{ e.hasImg }}" hint-placeholder-val="{{ true }}"><button class="photo" style="width: 64px; height: 64px" aria-label="Enlarge photo of {{ e.name }}" onClick="{{ e.zoom }}"><img src="{{ e.img }}" alt="{{ e.alt }}"></button></sc-if>
+          <sc-if value="{{ e.noImg }}" hint-placeholder-val="{{ false }}"><button class="photo addph" style="width: 64px; height: 64px" onClick="{{ e.add }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Add photo</button></sc-if>
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 16px; font-weight: 600; line-height: 21px">{{ e.name }}</span>
+            <span class="num" style="font-size: 15px">{{ e.rx }}</span>
+            <span class="cap num">{{ e.sub }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 34px; background: linear-gradient(rgba(16,18,20,0), #101214 30%)">
+    <button class="btn bp" onClick="{{ startWk }}">{{ ovStartLabel }}</button>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ ACTIVE WORKOUT ============ -->
+<sc-if value="{{ isWorkout }}" hint-placeholder-val="{{ false }}">
+<div class="screen">
+  <div class="workout-head" style="padding: max(14px, env(safe-area-inset-top)) 16px 8px; display: flex; flex-direction: column; gap: 6px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <button class="lnk" style="font-size: 22px;min-width:44px" aria-label="Minimize workout" onClick="{{ minimize }}">‹</button>
+      <span id="workout-clock" class="cap num" style="color: #C9CED6">{{ wTitle }} · {{ elapsed }}</span>
+      <button class="lnk" style="font-size:20px;min-width:44px" aria-label="Exercise list" onClick="{{ openExerciseList }}">☰</button>
+    </div>
+  </div>
+
+  <div class="scroll" style="padding: 6px 16px 170px; display: flex; flex-direction: column; gap: 14px">
+    <div class="workout-hero">
+    <span class="lbl num">Exercise {{ exNum }} of {{ exTotal }}</span>
+    <div style="display: flex; gap: 14px; align-items: flex-start; margin-top: -6px">
+      <sc-if value="{{ exHasImg }}" hint-placeholder-val="{{ true }}"><button class="photo" style="width: 64px; height: 64px" aria-label="Enlarge equipment photo" onClick="{{ zoomEx }}"><img src="{{ exImg }}" alt="{{ exAlt }}"></button></sc-if>
+      <sc-if value="{{ exNoImg }}" hint-placeholder-val="{{ false }}"><button class="photo addph" style="width: 64px; height: 64px" onClick="{{ addExPhoto }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Add photo</button></sc-if>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+        <h2 style="margin: 0; font-size: 22px; line-height: 27px; font-weight: 700; letter-spacing: -0.01em">{{ exName }}</h2>
+        <div style="display: flex; align-items: center; gap: 6px">
+          <span class="num" style="font-size: 16px; font-weight: 500">{{ exRx }}</span>
+          <button class="ib" style="width: 28px; height: 28px; background: transparent; color: #9CA3AF" aria-label="What RIR means" onClick="{{ openRir }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg></button>
+        </div>
+        <button class="lnk" style="align-self: flex-start; padding: 0; min-height: 28px; font-size: 14px" onClick="{{ openDetails }}">Setup and details</button>
+      </div>
+    </div>
+
+    <div class="card target-panel" style="padding:16px;border:1px solid #30343A;display:flex;flex-direction:column;gap:6px">
+      <span id="target-label" class="lbl" style="color:#D5F76B">{{ targetLabel }}</span>
+      <strong id="target-weight" class="num" style="font-size:27px;line-height:34px">{{ targetWeight }}</strong>
+      <span id="target-reps" class="num">{{ targetReps }}</span><span id="target-loading" class="cap">{{ targetLoading }}</span>
+      <div style="border-top:1px solid #30343A;margin-top:4px;padding-top:8px"><strong id="target-state">{{ targetState }}</strong><div id="target-why" class="cap">{{ targetWhy }}</div></div>
+      <span id="target-coach" class="cap">{{ coachOriginal }}</span>
+      <sc-if value="{{ comparePrompt }}"><div style="border-top:1px solid #30343A;padding-top:10px"><span class="cap">Same machine and setup as last time? {{ compareDetail }}</span><div style="display:flex;gap:8px"><button class="lnk" onClick="{{ compareYes }}">Yes, same setup</button><button class="lnk mute" onClick="{{ compareNo }}">Different setup</button></div></div></sc-if>
+      <div class="cap"><span style="color:#D5F76B">Execution · </span>{{ targetCue }}</div>
+      <sc-if value="{{ showLastPerformance }}"><span class="cap">Last performance: {{ lastPerformance }}</span></sc-if>
+      <sc-if value="{{ showGraph }}">
+        <span class="cap">Comparable set performance</span>
+        <svg viewBox="0 0 300 86" width="100%" height="86" role="img" aria-label="Recent comparable weights">
+          <sc-for list="{{ graphLines }}" as="ln"><line x1="{{ ln.x1 }}" y1="{{ ln.y1 }}" x2="{{ ln.x2 }}" y2="{{ ln.y2 }}" stroke="#D5F76B" stroke-width="2"></line></sc-for>
+          <sc-for list="{{ graphPoints }}" as="pt"><circle cx="{{ pt.x }}" cy="{{ pt.y }}" r="4" fill="#D5F76B"><title>{{ pt.label }}</title></circle></sc-for>
+        </svg>
+        <sc-for list="{{ graphPoints }}" as="pt"><span class="cap num">{{ pt.label }}</span></sc-for>
+        <span class="cap">{{ graphChange }}</span>
+      </sc-if>
+    </div>
+    </div>
+    <button class="lnk" style="align-self:flex-start" onClick="{{ toggleWarmLog }}">{{ warmLogLabel }}</button>
+    <sc-if value="{{ warmLogOpen }}"><div class="card" style="padding:12px;display:flex;flex-direction:column;gap:8px"><strong>Warm-up sets</strong><span class="cap">Kept separate from your working sets.</span><sc-for list="{{ warmRows }}" as="warm"><div class="row"><span>{{ warm.text }}</span><button class="lnk" onClick="{{ warm.remove }}">Remove</button></div></sc-for><div style="display:flex;gap:8px"><input class="numin" aria-label="Warm-up weight" inputmode="decimal" value="{{ warmWeight }}" onChange="{{ setWarmWeight }}" placeholder="kg"><input class="numin" aria-label="Warm-up reps" inputmode="numeric" value="{{ warmReps }}" onChange="{{ setWarmReps }}" placeholder="reps"></div><button class="btn bs" onClick="{{ addWarmup }}">Add warm-up set</button></div></sc-if>
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <sc-for list="{{ setRows }}" as="r" hint-placeholder-count="3">
+        <sc-if value="{{ r.isCur }}" hint-placeholder-val="{{ false }}">
+          <div class="card" style="padding: 14px; border-radius: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 1px #3A3F46">
+            <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 600">Set {{ r.n }}</span><span class="cap">{{ r.hint }}</span></div>
+            <sc-if value="{{ uniOn }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; gap: 6px; align-items: center"><span class="cap" style="flex: 1">One set covers both sides.</span><button class="chip {{ sideCls }}" style="height: 32px; font-size: 13px" onClick="{{ toggleSides }}">Log L / R</button></div>
+            </sc-if>
+            <div style="display: flex; gap: 10px">
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+                <span class="cap">{{ wLabel }}</span>
+                <sc-if value="{{ bwOn }}" hint-placeholder-val="{{ false }}"><div class="numin" style="display: flex; align-items: center; justify-content: center; font-size: 17px; color: #C9CED6">Bodyweight</div></sc-if>
+                <sc-if value="{{ bwOff }}" hint-placeholder-val="{{ true }}"><div style="display:flex;gap:4px"><button class="step" style="width:36px" disabled="{{ weightStepMissing }}" onClick="{{ weightDown }}" aria-label="Decrease weight">−</button><input class="numin" type="text" inputmode="decimal" placeholder="—" value="{{ edW }}" onChange="{{ onW }}" aria-label="Weight in kilograms"><button class="step" style="width:36px" disabled="{{ weightStepMissing }}" onClick="{{ weightUp }}" aria-label="Increase weight">+</button></div></sc-if>
+              </div>
+              <div style="flex: 1.3; display: flex; flex-direction: column; gap: 6px">
+                <span class="cap">{{ rLabel }}</span>
+                <div style="display: flex; gap: 6px">
+                  <button class="step" aria-label="One rep fewer" onClick="{{ repDown }}">−</button>
+                  <input class="numin" type="text" inputmode="numeric" placeholder="—" value="{{ edR }}" onChange="{{ onR }}" aria-label="Reps">
+                  <button class="step" aria-label="One rep more" onClick="{{ repUp }}">+</button>
+                </div>
+              </div>
+            </div>
+            <sc-if value="{{ sidesOn }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; gap: 10px; align-items: center">
+                <span class="cap" style="width: 52px">Left</span><input class="numin" style="height: 40px; font-size: 17px" type="text" inputmode="numeric" placeholder="reps" value="{{ edL }}" onChange="{{ onL }}" aria-label="Left reps">
+                <span class="cap" style="width: 52px; text-align: right">Right</span><input class="numin" style="height: 40px; font-size: 17px" type="text" inputmode="numeric" placeholder="reps" value="{{ edRt }}" onChange="{{ onRt }}" aria-label="Right reps">
+              </div>
+            </sc-if>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span class="cap">Effort (optional)</span>
+              <div style="display: flex; gap: 6px" role="radiogroup" aria-label="Effort">
+                <sc-for list="{{ rirOpts }}" as="o" hint-placeholder-count="5"><button class="rir {{ o.cls }}" role="radio" aria-checked="{{ o.aria }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for>
+              </div>
+            </div>
+            <sc-if value="{{ dropNotActive }}"><button class="lnk mute" onClick="{{ prepareDrop }}">Add drop set</button><button class="btn bp" onClick="{{ completeSet }}">{{ completeLabel }}</button></sc-if>
+            <sc-if value="{{ dropActive }}">
+              <span class="cap">Record each weight reduction before starting rest.</span>
+              <sc-for list="{{ dropRows }}" as="d"><div class="row"><span>{{ d.label }}</span><button class="lnk" onClick="{{ d.edit }}">Edit</button><button class="lnk mute" onClick="{{ d.remove }}">Remove</button></div></sc-for>
+              <div style="display:flex;gap:6px"><input class="numin" type="number" inputmode="decimal" placeholder="kg" value="{{ dropWeight }}" onChange="{{ onDropWeight }}" aria-label="Drop weight"><input class="numin" type="number" inputmode="numeric" placeholder="Reps" value="{{ dropReps }}" onChange="{{ onDropReps }}" aria-label="Drop repetitions"></div>
+              <span class="cap">Drop effort (optional)</span><div style="display:flex;gap:6px"><sc-for list="{{ dropEfforts }}" as="opt"><button class="rir {{ opt.cls }}" onClick="{{ opt.pick }}">{{ opt.label }}</button></sc-for></div>
+              <button class="btn bs" onClick="{{ saveDrop }}">Save drop</button>
+              <button class="btn bp" onClick="{{ finishDrops }}">Finish set and start rest</button>
+            </sc-if>
+            <sc-if value="{{ dropNotActive }}"><button class="lnk mute" style="align-self: center; min-height: 32px; font-size: 14px" onClick="{{ skipSet }}">Skip this set</button></sc-if>
+          </div>
+        </sc-if>
+        <sc-if value="{{ r.isRow }}" hint-placeholder-val="{{ true }}">
+          <button class="setrow {{ r.cls }}" onClick="{{ r.edit }}" aria-label="{{ r.aria }}">
+            <span class="chk" style="{{ r.chkStyle }}"><sc-if value="{{ r.done }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#101214" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></sc-if></span>
+            <span style="width: 44px">Set {{ r.n }}</span>
+            <span class="num" style="flex: 1">{{ r.text }}</span>
+            <span class="cap">{{ r.right }}</span>
+          </button>
+          <sc-for list="{{ r.drops }}" as="drop"><span class="cap num" style="padding-left:46px">{{ drop.label }}</span></sc-for>
+        </sc-if>
+      </sc-for>
+      <sc-if value="{{ exAllDone }}" hint-placeholder-val="{{ false }}"><div class="cap" style="text-align: center; padding: 8px">All sets for this exercise are logged.</div></sc-if>
+    </div>
+  </div>
+
+  <div class="workout-footer" style="position:relative;flex:none;padding:8px 16px max(12px, env(safe-area-inset-bottom));background:#101214;border-top:1px solid #1F2226;display:flex;gap:10px;align-items:center;z-index:6">
+    <div style="flex:1;min-width:0"><span class="cap">{{ upcomingLabel }}</span><div style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ upcomingName }}</div></div>
+    <button class="btn {{ nextCls }}" style="width:auto;min-height:48px;padding:0 16px" onClick="{{ nextEx }}">{{ nextExLabel }}</button>
+  </div>
+
+  <sc-if value="{{ restOn }}" hint-placeholder-val="{{ false }}">
+    <div class="restbar" role="timer" aria-label="Rest timer"><div id="rest-ring" class="rest-ring" style="{{ restRingStyle }}"><span>REST</span></div>
+      <div style="display: flex; flex-direction: column; flex: 1">
+        <span id="rest-status" style="font-size: 11px; font-weight: 700; letter-spacing: .08em; color: {{ restLblColor }}">{{ restLbl }}</span>
+        <span id="rest-remaining" class="num" style="font-size: 24px; line-height: 28px; font-weight: 700">{{ restTime }}</span>
+      </div>
+      <button class="rb" onClick="{{ restPause }}">{{ restPauseLbl }}</button>
+      <button class="rb" onClick="{{ restAdd }}">+30s</button>
+      <button class="rb" onClick="{{ restSkip }}">Skip</button>
+    </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<!-- ============ REVIEW ============ -->
+<sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+<div class="screen">
+  <div class="scroll" style="padding: 76px 20px 40px; display: flex; flex-direction: column; gap: 18px">
+    <div style="width: 56px; height: 56px; border-radius: 50%; background: #D5F76B; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#101214" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></div>
+    <h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em">{{ rvTitle }}</h1>
+    <div class="grp">
+      <div class="row"><span>Working sets</span><span class="val num" style="color: #F5F5F5">{{ rvSets }}</span></div>
+      <div class="row"><span>Duration</span><span class="val num" style="color: #F5F5F5">{{ rvDur }}</span></div>
+      <div class="row"><span>Next workout</span><span class="val" style="color: #F5F5F5">{{ rvNext }}</span></div>
+    </div>
+    <sc-if value="{{ rvShort }}" hint-placeholder-val="{{ false }}"><span class="tag amber" style="align-self: flex-start">Shortened session</span></sc-if>
+    <div class="grp"><sc-for list="{{ rvExercises }}" as="exercise"><div class="row" style="display:block"><strong>{{ exercise.name }}</strong><sc-for list="{{ exercise.sets }}" as="set"><div class="cap num">{{ set.text }}</div></sc-for></div></sc-for></div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span class="lbl">Notes for your coach (optional)</span>
+      <input class="txtin" type="text" placeholder="How did it feel?" value="{{ rvNotes }}" onChange="{{ onNotes }}">
+      <span class="cap" id="notes-save-status" aria-live="polite"></span>
+    </div>
+    <div style="flex: 1"></div>
+    <sc-if value="{{ false }}"><div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+      <strong>Are you doing cardio today?</strong>
+      <span class="cap">{{ cardioRecommendation }}</span>
+      <sc-if value="{{ cardioQuestion }}">
+        <button class="btn bs" onClick="{{ startCardio }}">Start cardio</button>
+        <button class="btn bs" onClick="{{ skipCardio }}">Finish without cardio</button>
+      </sc-if>
+      <sc-if value="{{ cardioRunning }}">
+        <span class="num" style="font-size:24px">{{ cardioElapsed }}</span>
+        <label class="cap">Activity</label>
+        <select class="txtin" onChange="{{ cardioActivity }}" aria-label="Cardio activity">
+          <sc-for list="{{ cardioOptions }}" as="opt"><option value="{{ opt.value }}" selected="{{ opt.selected }}">{{ opt.value }}</option></sc-for>
+        </select>
+        <button class="btn bs" onClick="{{ cardioPause }}">{{ cardioPauseLabel }}</button>
+        <label class="cap">Actual duration in minutes</label>
+        <input class="txtin" type="number" min="0" inputmode="decimal" value="{{ cardioMinutes }}" onChange="{{ cardioSetMinutes }}" aria-label="Actual cardio duration in minutes">
+        <button class="btn bp" onClick="{{ finishCardio }}">Finish cardio</button>
+      </sc-if>
+      <sc-if value="{{ cardioFinished }}"><span>{{ cardioSummary }}</span><button class="lnk" onClick="{{ startCardio }}">Change cardio</button></sc-if>
+    </div></sc-if>
+    <button class="btn bp" onClick="{{ saveWk }}">Save workout</button>
+    <button class="lnk mute" style="align-self: center" onClick="{{ backToWk }}">Return to workout</button>
+  </div>
+</div>
+</sc-if>
+
+<!-- Cardio is separate from the already saved resistance session. -->
+<sc-if value="{{ isPostCardio }}"><div class="screen"><div class="scroll" style="padding:56px 20px 40px;display:flex;flex-direction:column;gap:16px">
+  <h1>Workout saved</h1><p>Your resistance training is safely saved. Cardio is optional.</p>
+  <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+    <strong>Cardio</strong><sc-if value="{{ postQuestion }}"><button class="btn bp" onClick="{{ postStart }}">Start cardio</button></sc-if>
+    <sc-if value="{{ postRunning }}"><span id="post-elapsed" class="num" style="font-size:24px">{{ postElapsed }}</span><label>Activity</label><select class="txtin" aria-label="Cardio activity" onChange="{{ postActivity }}"><sc-for list="{{ postOptions }}" as="option"><option value="{{ option.value }}" selected="{{ option.selected }}">{{ option.value }}</option></sc-for></select>
+    <button class="btn bs" onClick="{{ postPause }}">{{ postPauseLabel }}</button><label>Actual duration in minutes</label><input class="txtin" type="number" min="0" max="1440" inputmode="decimal" aria-label="Actual cardio duration in minutes" value="{{ postMinutes }}" onChange="{{ postSetMinutes }}"><button class="btn bp" onClick="{{ postFinish }}">Save cardio</button></sc-if>
+    <button class="btn bs" onClick="{{ postSkip }}">Finish without cardio</button>
+  </div></div></div></sc-if>
+
+<!-- ============ PROGRESS ============ -->
+<sc-if value="{{ isProgress }}" hint-placeholder-val="{{ false }}">
+<div class="screen">
+  <div class="scroll" style="padding: 56px 16px 110px; display: flex; flex-direction: column; gap: 14px">
+    <h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em">Progress</h1>
+    <button class="btn bs" onClick="{{ openExerciseProgress }}">Exercise history</button>
+    <sc-if value="{{ histEmpty }}" hint-placeholder-val="{{ false }}">
+      <div class="card" style="padding: 24px 20px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start">
+        <span style="font-size: 18px; font-weight: 600">No workouts yet</span>
+        <span class="cap">Finished workouts appear here. You can review each one, edit it, or copy it for your coach.</span>
+        <button class="btn bp sm" style="margin-top: 8px" onClick="{{ openNext }}">Start {{ nextName }}</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ histHas }}" hint-placeholder-val="{{ true }}">
+      <div class="grp">
+        <div class="row"><span>This week</span><span class="val num" style="color: #F5F5F5">{{ weekCount }}</span></div>
+        <div class="row"><span>Workouts logged</span><span class="val num" style="color: #F5F5F5">{{ histCount }}</span></div>
+      </div>
+      <button class="btn bs" onClick="{{ copyWeek }}">Copy this week's coach report</button>
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 4px"><span class="lbl">Recent workouts</span><sc-if value="{{ moreHist }}" hint-placeholder-val="{{ true }}"><button class="lnk" style="min-height: 30px; font-size: 14px" onClick="{{ goHistory }}">See all</button></sc-if></div>
+      <div class="grp">
+        <sc-for list="{{ recent }}" as="h" hint-placeholder-count="3">
+          <button class="row" onClick="{{ h.open }}" style="min-height: 64px">
+            <div style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0">
+              <div style="display: flex; gap: 8px; align-items: center"><span style="font-weight: 600">{{ h.name }}</span><sc-if value="{{ h.short }}" hint-placeholder-val="{{ false }}"><span class="tag amber">Shortened</span></sc-if></div>
+              <span class="cap num">{{ h.meta }}</span>
+            </div>
+            <span class="val num">{{ h.sets }} ›</span>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ HISTORY (all) ============ -->
+<sc-if value="{{ isHistory }}" hint-placeholder-val="{{ false }}">
+<div class="screen">
+  <div style="padding: 52px 12px 6px"><button class="lnk" style="font-size: 17px" onClick="{{ goProgress }}">‹ Progress</button></div>
+  <div class="scroll" style="padding: 0 16px 110px; display: flex; flex-direction: column; gap: 14px">
+    <h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em">All workouts</h1>
+    <sc-for list="{{ histWeeks }}" as="w" hint-placeholder-count="2">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span class="lbl">{{ w.label }}</span>
+        <div class="grp">
+          <sc-for list="{{ w.items }}" as="h" hint-placeholder-count="3">
+            <button class="row" onClick="{{ h.open }}" style="min-height: 64px">
+              <div style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0">
+                <div style="display: flex; gap: 8px; align-items: center"><span style="font-weight: 600">{{ h.name }}</span><sc-if value="{{ h.short }}" hint-placeholder-val="{{ false }}"><span class="tag amber">Shortened</span></sc-if></div>
+                <span class="cap num">{{ h.meta }}</span>
+              </div>
+              <span class="val num">{{ h.sets }} ›</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ SESSION DETAIL / EDIT ============ -->
+<sc-if value="{{ isSession }}" hint-placeholder-val="{{ false }}">
+<div class="screen">
+  <div style="padding: 52px 12px 6px; display: flex; justify-content: space-between">
+    <button class="lnk" style="font-size: 17px" onClick="{{ sdBack }}">‹ Back</button>
+    <button class="lnk" style="font-size: 17px; font-weight: 600" onClick="{{ sdEditToggle }}">{{ sdEditLbl }}</button>
+  </div>
+  <div class="scroll" style="padding: 0 16px 60px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <div style="display: flex; gap: 8px; align-items: center"><h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em">{{ sdName }}</h1><sc-if value="{{ sdShort }}" hint-placeholder-val="{{ false }}"><span class="tag amber">Shortened</span></sc-if></div>
+      <span class="cap num">{{ sdMeta }}</span>
+      <sc-if value="{{ sdDemo }}" hint-placeholder-val="{{ false }}"><span class="tag demo" style="align-self: flex-start; margin-top: 4px">Demo data, not a real session</span></sc-if>
+    </div>
+    <sc-if value="{{ sdHasNotes }}" hint-placeholder-val="{{ false }}"><div class="card" style="padding: 12px 14px; border-radius: 14px; font-size: 14px; color: #C9CED6">“{{ sdNotes }}”</div></sc-if>
+    <sc-if value="{{ sdHasCardio }}"><div class="card" style="padding:14px"><strong>Cardio</strong><div>{{ sdCardio }}</div><button class="lnk" onClick="{{ correctCardio }}">Correct duration</button></div></sc-if>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{ sdEx }}" as="x" hint-placeholder-count="4">
+        <div class="card" style="padding: 14px 16px; border-radius: 16px; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; justify-content: space-between; gap: 8px; align-items: baseline"><span style="font-weight: 600">{{ x.name }}</span><span class="cap num" style="flex: none">{{ x.rx }}</span></div>
+          <sc-for list="{{ x.sets }}" as="s" hint-placeholder-count="3">
+            <sc-if value="{{ s.view }}" hint-placeholder-val="{{ true }}"><div class="num" style="{{ s.style }}"><span style="width: 48px; color: #9CA3AF">Set {{ s.n }}</span><span style="flex: 1">{{ s.text }}</span></div></sc-if>
+            <sc-for list="{{ s.drops }}" as="drop"><div class="cap num" style="padding-left:48px">{{ drop.label }}</div></sc-for>
+            <sc-if value="{{ s.edit }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; gap: 6px; align-items: center">
+                <span class="cap" style="width: 22px; flex: none; white-space: nowrap">{{ s.n }}</span>
+                <input class="numin" style="height: 40px; font-size: 16px" type="text" inputmode="decimal" value="{{ s.w }}" onChange="{{ s.onW }}" aria-label="Weight">
+                <span class="cap" style="flex: none; white-space: nowrap">kg ×</span>
+                <input class="numin" style="height: 40px; font-size: 16px; width: 56px; flex: none" type="text" inputmode="numeric" value="{{ s.r }}" onChange="{{ s.onR }}" aria-label="Reps">
+                <input class="numin" style="height: 40px; font-size: 16px; width: 52px; flex: none" type="text" inputmode="numeric" value="{{ s.rir }}" onChange="{{ s.onRir }}" aria-label="RIR" placeholder="RIR">
+              </div>
+            </sc-if>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+    <sc-if value="{{ sdViewing }}" hint-placeholder-val="{{ true }}">
+      <button class="btn bp" onClick="{{ copySession }}">Copy coach report</button>
+      <button class="btn bd" onClick="{{ askDelete }}">Delete workout</button>
+    </sc-if>
+    <sc-if value="{{ sdEditing }}" hint-placeholder-val="{{ false }}"><span class="cap">RIR: 0–3, or 4 for 4+. Changes save when you tap Done. The prescription shown is the one in force on that day.</span></sc-if>
+    <sc-if value="{{ sdEditing }}"><button class="btn bs" onClick="{{ cancelEdit }}">Cancel changes</button></sc-if>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ SETTINGS ============ -->
+<sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+<div class="screen">
+  <div class="scroll" style="padding: 56px 16px 110px; display: flex; flex-direction: column; gap: 10px">
+    <h1 style="margin: 0 0 6px; font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em">Settings</h1>
+    <div class="grp">
+      <button class="row" onClick="{{ doBackup }}"><span>Export backup</span><span class="val">{{ backupStatus }}</span></button>
+      <label class="row" style="cursor:pointer"><span>Restore backup</span><span class="val">›</span><input type="file" accept="application/json,.json" style="display:none" onChange="{{ onRestoreFile }}"></label>
+      <div class="row"><span>Rest-end sound<br><span class="cap">Plays while the app is open</span></span><button class="sw {{ restSoundCls }}" role="switch" aria-checked="{{ restSoundAria }}" aria-label="Rest-end sound" style="margin-left:auto" onClick="{{ toggleRestSound }}"><span></span></button></div>
+    </div>
+    <span class="cap" style="padding:0 16px">Your data stays on this device. Export a backup regularly.</span>
+    <div class="grp"><button class="row" onClick="{{ goAdvanced }}"><span>Exercise setup and advanced</span><span class="val">›</span></button></div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ ADVANCED ============ -->
+<sc-if value="{{ isAdvanced }}" hint-placeholder-val="{{ false }}">
+<div class="screen">
+  <div style="padding: 52px 12px 6px"><button class="lnk" style="font-size: 17px" onClick="{{ goSettings }}">‹ Settings</button></div>
+  <div class="scroll" style="padding: 0 16px 110px; display: flex; flex-direction: column; gap: 10px">
+    <h1 style="margin: 0 0 6px; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em">Advanced</h1>
+    <span class="lbl" style="padding-left:16px">TRAINING AND PROJECT</span>
+    <div class="grp">
+      <button class="row" onClick="{{ goTrain }}"><span>Next workout</span><span class="val">{{ nextName }} ›</span></button>
+      <label class="row"><span>Current cycle</span><input class="txtin" type="number" min="1" inputmode="numeric" style="width:80px;margin-left:auto" value="{{ currentCycle }}" onChange="{{ setCycle }}" aria-label="Current cycle"></label>
+      <label class="row" style="cursor:pointer"><span>Import coach targets</span><span class="val">JSON ›</span><input type="file" accept="application/json,.json" style="display:none" onChange="{{ onCoachFile }}"></label>
+      <a class="row" href="coach-targets.example.json" download="better90-coach-example.json">Download coach target example <span class="val">↓</span></a>
+      <button class="row" onClick="{{ removeCoach }}">Remove coach targets</button>
+      <label class="row"><span>Start date</span><input type="date" value="{{ startDate }}" onChange="{{ onStart }}" style="margin-left:auto;background:#22262A;color:#F5F5F5;border:0;border-radius:8px;height:44px;padding:0 8px;font-family:inherit;font-size:15px;color-scheme:dark"></label>
+      <button class="row" onClick="{{ cyclePhase }}"><span>Phase</span><span class="val">{{ phaseName }} ›</span></button>
+    </div>
+    <span class="lbl" style="padding-left:16px">DATA AND ABOUT</span>
+    <div class="grp">
+      <button class="row" onClick="{{ exportRestoreRollback }}"><span>Export pre-restore rollback</span><span class="val">↓</span></button>
+      <label class="row" style="cursor:pointer"><span>Recover Upper A record</span><span class="val">JSON ›</span><input type="file" accept="application/json,.json" style="display:none" onChange="{{ onRecoveryFile }}"></label>
+      <button class="row" onClick="{{ openCredits }}"><span>Photo credits</span><span class="val">›</span></button>
+      <div class="row"><span>Show demo data</span><button class="sw {{ demoCls }}" role="switch" aria-checked="{{ demoAria }}" aria-label="Show demo data" style="margin-left:auto" onClick="{{ toggleDemo }}"><span></span></button></div>
+      <button class="row red" onClick="{{ askClear }}">Clear workout history</button>
+    </div>
+    <span class="lbl" style="padding-left: 16px">EXERCISE SETUP</span>
+    <div class="grp">
+      <sc-for list="{{ advEx }}" as="x" hint-placeholder-count="6">
+        <button class="row" onClick="{{ x.open }}"><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ x.name }}</span><span class="val" style="flex: none">{{ x.val }} ›</span></button>
+      </sc-for>
+    </div>
+    <span class="lbl" style="padding-left: 16px; margin-top: 10px">PHASES</span>
+    <div class="grp">
+      <sc-for list="{{ phases }}" as="p" hint-placeholder-count="3"><div class="row"><span>{{ p.name }}</span><span class="val">{{ p.val }}</span></div></sc-for>
+    </div>
+    <span class="cap" style="padding: 0 16px">Phase is set by you. The app never moves you to the next phase on its own.</span>
+    <span class="lbl" style="padding-left: 16px; margin-top: 10px">FUTURE PRESCRIPTIONS</span>
+    <div class="grp">
+      <div class="row"><span>Weeks 1–2</span><span class="val">Current · 56 sets</span></div>
+      <div class="row"><span>Week 3 onward</span><span class="val">Not set yet</span></div>
+    </div>
+    <span class="cap" style="padding: 0 16px">When your coach sends a new prescription, it is added here with a start date. Past workouts keep the prescription they were logged with.</span>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ NAV ============ -->
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+<nav class="nav" aria-label="Main">
+  <button class="navb {{ navHome }}" onClick="{{ goHome }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"></path></svg>Home</button>
+  <button class="navb {{ navTrain }}" onClick="{{ goTrain }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 12h18M6 8v8M18 8v8M3.5 10v4M20.5 10v4"></path></svg>Train</button>
+  <button class="navb {{ navProg }}" onClick="{{ goProgress }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v14H5zM9 9h6M9 12.5h6M9 16h3"></path></svg>Progress</button>
+  <button class="navb {{ navSet }}" onClick="{{ goSettings }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>Settings</button>
+</nav>
+</sc-if>
+
+<!-- ============ PHOTO ENLARGED ============ -->
+<sc-if value="{{ shPhoto }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 30; background: #000; display: flex; flex-direction: column">
+  <div style="padding: 52px 12px 8px; display: flex; justify-content: space-between; align-items: center">
+    <span style="padding-left: 8px; font-weight: 600">{{ phTitle }}</span>
+    <button class="ib" aria-label="Close photo" onClick="{{ closeSheet }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+  <div style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 0"><img src="{{ phImg }}" alt="{{ phAlt }}" style="max-width: 100%; max-height: 100%; object-fit: contain"></div>
+  <div style="padding: 14px 20px 34px; display: flex; flex-direction: column; gap: 10px">
+    <span class="cap">{{ phNote }}</span>
+    <span class="cap" style="font-size: 12px; color: #6B717A">{{ phCredit }}</span>
+    <label class="btn bs" style="cursor: pointer">Use my own photo<input type="file" accept="image/*" capture="environment" style="display: none" onChange="{{ onPhotoFile }}"></label>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ SHEETS ============ -->
+<sc-if value="{{ sheetOn }}" hint-placeholder-val="{{ false }}">
+<div class="dim" onClick="{{ closeSheet }}">
+  <div class="sheet" onClick="{{ stop }}">
+    <div class="grab"></div>
+
+    <sc-if value="{{ shExerciseList }}"><h3 style="margin:0">Exercises</h3><sc-for list="{{ workoutList }}" as="item"><button class="row" onClick="{{ item.open }}"><sc-if value="{{ item.hasPhoto }}"><img src="{{ item.photo }}" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover"></sc-if><sc-if value="{{ item.noPhoto }}"><span class="photo addph" style="width:44px;height:44px">Photo</span></sc-if><span style="flex:1">{{ item.name }}<br><span class="cap">{{ item.status }}</span></span><span class="cap">{{ item.count }}</span></button></sc-for><button class="btn bs" onClick="{{ listFinish }}">Finish workout</button><button class="lnk mute" onClick="{{ closeSheet }}">Close</button></sc-if>
+    <sc-if value="{{ shExerciseProgress }}"><h3>Exercise history</h3><sc-for list="{{ advEx }}" as="item"><button class="row" onClick="{{ item.open }}">{{ item.name }} <span class="val">›</span></button></sc-for><button class="btn bs" onClick="{{ closeSheet }}">Close</button></sc-if>
+
+    <sc-if value="{{ shRir }}" hint-placeholder-val="{{ false }}">
+      <h3 style="margin: 0; font-size: 20px">Reps in reserve (RIR)</h3>
+      <p style="margin: 0; font-size: 15px; line-height: 21px; color: #C9CED6">How many more good reps you could have done when you stopped the set.</p>
+      <div class="grp">
+        <div class="row"><span>4+</span><span class="val">Too easy, add reps or weight</span></div>
+        <div class="row"><span>3 or 2</span><span class="val" style="color: #D5F76B">Target for every set</span></div>
+        <div class="row"><span>1</span><span class="val">Very hard, one rep left</span></div>
+        <div class="row"><span>0</span><span class="val">Nothing left, avoid</span></div>
+      </div>
+      <button class="btn bs" onClick="{{ closeSheet }}">Got it</button>
+    </sc-if>
+
+    <sc-if value="{{ shSubstitute }}">
+      <h3 style="margin:0">Substitute exercise</h3>
+      <span class="cap">For this workout only. Previously logged sets keep their original exercise.</span>
+      <sc-for list="{{ substituteChoices }}" as="choice"><button class="row" onClick="{{ choice.choose }}">{{ choice.name }}</button></sc-for>
+      <label class="cap">Exercise name</label><input class="txtin" value="{{ subName }}" onChange="{{ setSubName }}" aria-label="Substitute name">
+      <label class="cap">Reason</label><select class="txtin" onChange="{{ setSubReason }}" aria-label="Substitution reason"><sc-for list="{{ subReasons }}" as="reason"><option value="{{ reason.name }}" selected="{{ reason.selected }}">{{ reason.name }}</option></sc-for></select>
+      <label class="cap">Loading convention (optional)</label><input class="txtin" value="{{ subLoading }}" onChange="{{ setSubLoading }}" placeholder="e.g. per side" aria-label="Substitute loading convention">
+      <button class="row" onClick="{{ toggleSubUnilateral }}">One set covers both sides <span class="val">{{ subUnilateralLabel }}</span></button>
+      <span class="cap">This session's prescription</span>
+      <div style="display:flex;gap:6px"><input class="numin" type="number" min="1" max="10" value="{{ subSets }}" onChange="{{ setSubSets }}" aria-label="Working sets"><input class="numin" type="number" min="1" value="{{ subLo }}" onChange="{{ setSubLo }}" aria-label="Minimum reps"><input class="numin" type="number" min="1" value="{{ subHi }}" onChange="{{ setSubHi }}" aria-label="Maximum reps"><input class="numin" type="number" min="0" value="{{ subRest }}" onChange="{{ setSubRest }}" aria-label="Rest seconds"></div>
+      <span class="cap">Sets · minimum reps · maximum reps · rest seconds. RIR target stays the same.</span>
+      <button class="btn bp" onClick="{{ confirmSubstitute }}">Use substitute</button>
+      <sc-if value="{{ subCanUndo }}"><button class="btn bs" onClick="{{ undoSubstitute }}">Use original exercise</button></sc-if>
+      <button class="lnk mute" onClick="{{ closeSheet }}">Cancel</button>
+    </sc-if>
+
+    <sc-if value="{{ shDetails }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; gap: 14px; align-items: center">
+        <sc-if value="{{ dtHasImg }}" hint-placeholder-val="{{ true }}"><button class="photo" style="width: 72px; height: 72px" onClick="{{ dtZoom }}"><img src="{{ dtImg }}" alt="{{ dtAlt }}"></button></sc-if>
+        <sc-if value="{{ dtNoImg }}" hint-placeholder-val="{{ false }}"><label class="photo addph" style="width: 72px; height: 72px; cursor: pointer">Add photo<input type="file" accept="image/*" capture="environment" style="display: none" onChange="{{ onPhotoFile }}"></label></sc-if>
+        <div style="display: flex; flex-direction: column; gap: 3px; flex: 1"><h3 style="margin: 0; font-size: 19px; line-height: 24px">{{ dtName }}</h3><span class="cap">{{ dtMachine }}</span></div>
+      </div>
+      <div class="grp">
+        <div class="row"><span>Loading</span><span class="val">{{ dtLoad }}</span></div>
+        <sc-if value="{{ isCrunchSetup }}"><button class="row" onClick="{{ toggleApprovedCrunch }}"><span>Use coach-approved seated crunch machine in future workouts</span><span class="val">{{ approvedCrunchLabel }}</span></button></sc-if>
+        <label class="row"><span>Seat / setting</span><input class="txtin" style="margin-left: auto; width: 150px; min-height: 34px; font-size: 15px; text-align: right" type="text" placeholder="e.g. Seat 4" value="{{ dtSeat }}" onChange="{{ onSeat }}"></label>
+        <label class="row"><span>Loading convention</span><input class="txtin" style="margin-left:auto;width:150px" value="{{ dtConvention }}" onChange="{{ onConvention }}" placeholder="e.g. per side" aria-label="Loading convention"></label>
+        <label class="row"><span>Weight step</span><input class="txtin" style="margin-left: auto; width: 150px; min-height: 34px; font-size: 15px; text-align: right" type="text" placeholder="Not set" value="{{ dtStep }}" onChange="{{ onStep }}"></label>
+      </div>
+      <button class="btn bs" onClick="{{ confirmContext }}">{{ contextLabel }}</button>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span class="lbl">Technique</span>
+        <sc-for list="{{ dtCues }}" as="c" hint-placeholder-count="3"><span style="font-size: 15px; line-height: 21px">· {{ c }}</span></sc-for>
+      </div>
+      <div class="card" style="background: #22262A; border-radius: 14px; padding: 12px 14px; display: flex; gap: 12px; align-items: center">
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Discomfort today</span><span class="cap">While this is on, the app will not suggest increasing weight.</span></div>
+        <button class="sw {{ painCls }}" role="switch" aria-checked="{{ painAria }}" aria-label="Discomfort today" onClick="{{ togglePain }}"><span></span></button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span class="lbl">History</span>
+        <sc-for list="{{ dtHist }}" as="l" hint-placeholder-count="3"><span class="cap num" style="color: #C9CED6">{{ l }}</span></sc-for>
+      </div>
+      <button class="btn bs" onClick="{{ closeSheet }}">Done</button>
+    </sc-if>
+
+    <sc-if value="{{ shFinish }}" hint-placeholder-val="{{ false }}">
+      <h3 style="margin: 0; font-size: 20px">Finish with {{ fnLeft }} left?</h3>
+      <p style="margin: 0; font-size: 15px; line-height: 21px; color: #C9CED6">{{ fnDone }} working sets logged. A shortened workout is still saved.</p>
+      <button class="btn bp" onClick="{{ finAdvance }}">Save and advance</button>
+      <span class="cap" style="margin-top: -8px; text-align: center">Next up: {{ fnNextName }}</span>
+      <button class="btn bs" onClick="{{ finKeep }}">Save and keep {{ fnName }} next</button>
+      <button class="lnk mute" style="align-self: center" onClick="{{ closeSheet }}">Return to workout</button>
+    </sc-if>
+
+    <sc-if value="{{ shCardio }}" hint-placeholder-val="{{ false }}">
+      <h3 style="margin: 0; font-size: 20px">Log cardio or sport</h3>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ caTypes }}" as="c" hint-placeholder-count="6"><button class="chip {{ c.cls }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div>
+      <sc-if value="{{ caNeedsDur }}" hint-placeholder-val="{{ true }}">
+        <span class="lbl">Duration</span>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ caDurs }}" as="c" hint-placeholder-count="6"><button class="chip {{ c.cls }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div>
+        <span class="lbl">Intensity (optional)</span>
+        <div style="display: flex; gap: 8px"><sc-for list="{{ caInts }}" as="c" hint-placeholder-count="3"><button class="chip {{ c.cls }}" style="flex: 1" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div>
+      </sc-if>
+      <sc-if value="{{ caIsSport }}" hint-placeholder-val="{{ false }}"><span class="cap">Padel and tennis replace today's cardio.</span></sc-if>
+      <button class="btn bp" disabled="{{ caDis }}" onClick="{{ saveCardio }}">Save</button>
+    </sc-if>
+
+    <sc-if value="{{ shConfirm }}" hint-placeholder-val="{{ false }}">
+      <h3 style="margin: 0; font-size: 20px">{{ cfTitle }}</h3>
+      <p style="margin: 0; font-size: 15px; line-height: 21px; color: #C9CED6">{{ cfText }}</p>
+      <button class="btn bd" onClick="{{ cfGo }}">{{ cfBtn }}</button>
+      <button class="btn bs" onClick="{{ closeSheet }}">Cancel</button>
+    </sc-if>
+
+    <sc-if value="{{ shCredits }}" hint-placeholder-val="{{ false }}">
+      <h3 style="margin: 0; font-size: 20px">Photo credits</h3>
+      <span class="cap">Equipment photos from Wikimedia Commons, cropped. Your own photos replace them.</span>
+      <div style="display: flex; flex-direction: column">
+        <sc-for list="{{ credits }}" as="c" hint-placeholder-count="5"><div style="display: flex; flex-direction: column; gap: 1px; padding: 9px 0; border-bottom: 1px solid #262A2F"><span style="font-size: 14px; font-weight: 600">{{ c.what }}</span><span class="cap" style="font-size: 12px">{{ c.who }}</span></div></sc-for>
+      </div>
+      <button class="btn bs" onClick="{{ closeSheet }}">Done</button>
+    </sc-if>
+
+    <sc-if value="{{ shPick }}" hint-placeholder-val="{{ false }}">
+      <h3 style="margin: 0; font-size: 20px">Add a photo of this machine</h3>
+      <p style="margin: 0; font-size: 15px; line-height: 21px; color: #C9CED6">{{ pkText }}</p>
+      <label class="btn bp" style="cursor: pointer">Take or choose photo<input type="file" accept="image/*" capture="environment" style="display: none" onChange="{{ onPhotoFile }}"></label>
+      <button class="btn bs" onClick="{{ closeSheet }}">Later</button>
+    </sc-if>
+
+    <sc-if value="{{ shJump }}" hint-placeholder-val="{{ false }}">
+      <h3 style="margin: 0; font-size: 20px">Jump to a screen</h3>
+      <span class="cap">Prototype review only. Not part of the app.</span>
+      <span class="lbl" style="margin-top: 4px">Screens</span>
+      <div><sc-for list="{{ jumps }}" as="j" hint-placeholder-count="5"><button class="jump" onClick="{{ j.go }}"><i>{{ j.n }}</i>{{ j.label }}</button></sc-for></div>
+      <span class="lbl" style="margin-top: 4px">States</span>
+      <div><sc-for list="{{ jumpStates }}" as="j" hint-placeholder-count="5"><button class="jump" onClick="{{ j.go }}"><i>{{ j.n }}</i>{{ j.label }}</button></sc-for></div>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status">{{ toastText }}</div></sc-if>
+</div>
+</template><script id="code" type="text/plain">
+const KEY = 'better90-design-preview-only';
+const DAY = 86400000;
+const D3 = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ORDER = ['UA','LA','UB','LB'];
+const SESS = {
+  UA: { name:'Upper A', emph:'Chest emphasis', lower:false },
+  LA: { name:'Lower A', emph:'Quadriceps emphasis', lower:true },
+  UB: { name:'Upper B', emph:'Back emphasis', lower:false },
+  LB: { name:'Lower B', emph:'Hamstrings and glutes emphasis', lower:true }
+};
+const PHASES = [
+  { name:'Phase 1 · Rajab', short:'Rajab', days:'Manually selected' },
+  { name:'Phase 2 · Shaaban', short:'Shaaban', days:'Manually selected' },
+  { name:'Phase 3 · Ramadan', short:'Ramadan', days:'Manually selected' }
+];
+// Program, Weeks 1–2. [id, sets, lo, hi, rest]. 56 working sets per week, RIR 2–3. Unchanged.
+const TEMPLATES = (function(){
+  const T = {
+    UA: [['icp',3,8,12,150],['lpd',3,8,12,150],['csr',2,8,12,150],['pdf',2,10,15,90],['clr',3,12,20,90],['ezc',2,8,12,105],['sbp',2,10,15,90]],
+    LA: [['hack',3,8,12,180],['llc',2,10,15,120],['lext',2,12,15,90],['calf',2,12,20,90],['crunch',2,12,20,90]],
+    UB: [['csr',3,8,12,150],['icp',2,8,12,150],['lpd',2,8,12,150],['fcp',2,8,12,150],['clr',2,12,20,90],['crf',2,12,20,90],['mpc',2,10,15,105],['tri',2,10,15,90]],
+    LB: [['rdl',2,8,12,180],['lp',2,10,12,150],['hip',2,10,15,120],['hkr',1,8,15,90],['rez',2,12,15,90],['dwe',2,15,20,90]]
+  };
+  const o = {}; Object.keys(T).forEach(function(k){ o[k] = T[k].map(function(a){ return { id:a[0], sets:a[1], lo:a[2], hi:a[3], rest:a[4], rirMin:2, rirMax:3 }; }); }); return o;
+})();
+
+// Photos: Wikimedia Commons, cropped. Machines with photo:null need Adam's own photo.
+const PHOTOS = {
+  'incline-chest-press': { url:'./assets/equipment/incline-chest-press.jpg', alt:'Plate-loaded incline chest press machine', credit:'“Chest Incline” · Aliva Sahoo · CC BY-SA 4.0 · cropped' },
+  'lat-pulldown': { url:'./assets/equipment/lat-pulldown.jpg', alt:'Lat pulldown machine with thigh pads and bar', credit:'“Lat pulldown machine 20180112” · Santeri Viinamäki · CC BY-SA 4.0 · cropped' },
+  'pec-deck': { url:'./assets/equipment/pec-deck.jpg', alt:'Pec deck fly machine', credit:'“Pec deck Fly” · Aliva Sahoo · CC BY-SA 4.0 · cropped' },
+  'dual-pulley': { url:'./assets/equipment/dual-adjustable-pulley.jpg', alt:'Dual adjustable pulley cable machine', credit:'“Functional Trainer Exercise Machine at Gym” · KeepActive Australia · CC BY-SA 4.0 · cropped' },
+  'ez-bar': { url:'./assets/equipment/ez-curl-bar.jpg', alt:'EZ curl bar with plates', credit:'“Curl-Hantel – SZ-Hantel” · ch ivk (de.wikipedia) · CC BY 3.0 · cropped' },
+  'leg-extension': { url:'./assets/equipment/leg-extension.jpg', alt:'Leg extension machine', credit:'“Leg Extension” · Aliva Sahoo · CC BY-SA 4.0 · cropped' },
+  'dumbbell-rack': { url:'./assets/equipment/dumbbell-rack.jpg', alt:'Rack of dumbbells', credit:'“Dumbbells on rack 20180112” · Santeri Viinamäki · CC BY-SA 4.0 · cropped' },
+  'dumbbells': { url:'./assets/equipment/dumbbells-pair.jpg', alt:'Pair of dumbbells on the floor', credit:'“Pair of 8kg dumbbells” · Cyril Saulnier · CC0' },
+  'leg-press': { url:'./assets/equipment/leg-press.jpg', alt:'Plate-loaded leg press machine', credit:'“Leg press machine” · Teemeah · CC BY-SA 4.0 · cropped' },
+  'pull-up-station': { url:'./assets/equipment/pull-up-station.jpg', alt:'Pull-up and dip station', credit:'“Dip and pull-up machine” · Teemeah · CC BY-SA 4.0 · cropped' },
+  'flat-bench': { url:'./assets/equipment/flat-bench.jpg', alt:'Flat weight bench', credit:'“Weight lifting bench 20180112” · Santeri Viinamäki · CC BY-SA 4.0 · cropped' }
+};
+
+function E(name, m, ph, load, uni, bw, cues, note){ return { name:name, m:m, ph:ph, load:load, uni:!!uni, bw:!!bw, cues:cues, note:note || '' }; }
+const EX = {
+  icp: E('Incline Machine Chest Press','07','incline-chest-press','Machine',0,0,['Lower under control and press smoothly with stable shoulders','Handles in line with your upper chest','Keep your back supported']),
+  lpd: E('Lat Pulldown','09','lat-pulldown','Weight stack',0,0,['Drive your elbows down and control the return without swinging','Thighs locked under the pad','Pull elbows toward your back pockets']),
+  csr: E('Chest-Supported Row','05',null,'Machine',0,0,['Keep your chest against the pad and control the return','Lead with the elbows','Use a comfortable range']),
+  pdf: E('Pec Deck','21','pec-deck','Weight stack',0,0,['Handles level with mid-chest','Slight fixed bend in the elbows','Control the stretch']),
+  clr: E('Behind-the-Body Cable Lateral Raise','19',null,'Cable',1,0,['Cable runs behind you from the low pulley','Lead with the elbow, out not up','Stop at shoulder height'],'Uses a single handle on the low pulley.'),
+  ezc: E('Wall-Supported EZ Curl','02','ez-bar','EZ bar',0,0,['Back and head against the wall','Elbows pinned to your sides','Two-second lowering']),
+  sbp: E('Straight-Bar Pushdown','18','dual-pulley','Cable',0,0,['Elbows still at your sides','Full lockout, squeeze','Smooth return to 90°'],'Uses a straight-bar attachment on the high pulley. Photo shows the cable station only.'),
+  hack: E('Hack Squat','12',null,'Machine',0,0,['Shoulders under the pads','Sit deep with control','Drive through the whole foot']),
+  llc: E('Lying Leg Curl','11',null,'Weight stack',0,0,['Knees just off the pad edge','Hips pressed down','Slow lowering']),
+  lext: E('Leg Extension','16','leg-extension','Weight stack',0,0,['Knee lined up with the pivot','Squeeze at the top for one second','Control the lowering']),
+  calf: E('Calf Raise','TBC','dumbbell-rack','Dumbbell',0,0,['Hold a support with one hand, dumbbell in the other','Balls of the feet on a step edge','Full stretch, rise as high as you can'],'Standing, using a support and a dumbbell. Not a calf machine.'),
+  crunch: E('Kneeling Cable Rope Crunch','18','dual-pulley','Cable',0,0,['Kneel facing the high pulley','Curl ribs toward hips','Hips stay still'],'Uses a rope attachment on the high pulley. Photo shows the cable station only.'),
+  fcp: E('Flat Machine Chest Press','20',null,'Weight stack',0,0,['Handles at mid-chest height','Back flat on the pad','Slow two-second lowering']),
+  crf: E('Cable Reverse Fly','19',null,'Cable',0,0,['Pulleys at shoulder height, cables crossed','Pull out and back, wide arc','Slow return']),
+  mpc: E('Machine Preacher Curl','04',null,'Machine',0,0,['Armpits snug over the pad','Full stretch at the bottom','Two-second lowering']),
+  tri: E('Single-Arm Cross-Body Cable Triceps Extension','18','dual-pulley','Cable',1,0,['Pulley at shoulder height','Upper arm still','Full extension, squeeze']),
+  rdl: E('Dumbbell Romanian Deadlift','06','dumbbells','Dumbbells',0,0,['Push your hips back with a neutral spine to a comfortable hamstring stretch','Dumbbells close to the legs','Stand by squeezing the glutes']),
+  lp: E('Leg Press','13','leg-press','Machine',0,0,['Lower comfortably while keeping your pelvis against the pad','Feet mid-platform, shoulder width','Never lock the knees hard']),
+  hip: E('Machine Hip Thrust','17',null,'Machine',0,0,['Upper back on the pad','Drive through the heels','Pause at the top']),
+  hkr: E('Hanging Knee Raise','30','pull-up-station','Bodyweight',0,1,['Shoulders engaged','Curl the pelvis up','No swinging']),
+  rez: E('Reverse EZ Curl','02','ez-bar','EZ bar',0,0,['Overhand grip','Wrists neutral','Smooth up, slow down']),
+  dwe: E('Dumbbell Wrist Extension','06','flat-bench','Dumbbell',0,0,['Forearm on the bench, palm down','Lift the knuckles','Slow lowering'],'Bench plus a light dumbbell.')
+};
+const CARDIO = {
+  UA: { t:'Optional cardio after Upper A', s:'Optional: 15–20 min on the treadmill or StairMaster at a comfortable, steady pace. You should still be able to talk.' },
+  UB: { t:'Optional cardio after Upper B', s:'Optional: 15–20 min on the treadmill or StairMaster at a comfortable, steady pace. You should still be able to talk.' },
+  LA: { t:'Optional walk after Lower A', s:'Optional: 10 minutes of easy treadmill walking after training.' },
+  LB: { t:'Optional walk after Lower B', s:'Optional: 10 minutes of easy treadmill walking after training.' },
+  flex: { t:'Flexible day', s:'After upper-body workouts, try 15–20 min on the treadmill or StairMaster at a comfortable pace. After lower-body workouts, try 10 min easy walking.' }
+};
+const CA_TYPES = ['Treadmill','StairMaster','Walking','Padel','Tennis','Full recovery'];
+
+function p2(n){ return String(n).padStart(2, '0'); }
+function sod(d){ const x = new Date(d); x.setHours(0,0,0,0); return x; }
+function iso(d){ const x = new Date(d); return x.getFullYear() + '-' + p2(x.getMonth() + 1) + '-' + p2(x.getDate()); }
+function piso(s){ const a = String(s).split('-'); return new Date(+a[0], +a[1] - 1, +a[2]); }
+function addD(d, n){ const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function fmtD(s){ const d = piso(s); return D3[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()]; }
+function wkStart(d){ const x = sod(d); const k = (x.getDay() + 6) % 7; return addD(x, -k); }
+function setCount(sid){ return TEMPLATES[sid].reduce(function(a, t){ return a + t.sets; }, 0); }
+function estMin(sid){ return Math.round(TEMPLATES[sid].reduce(function(a, t){ return a + t.sets * (40 + t.rest); }, 0) / 60 + 8); }
+function rxText(t){ return t.sets + ' × ' + t.lo + '–' + t.hi; }
+function mmss(ms){ const s = Math.max(0, Math.ceil(ms / 1000)); return p2(Math.floor(s / 60)) + ':' + p2(s % 60); }
+function rirTxt(r){ return r == null ? '—' : (r >= 4 ? '4+' : String(r)); }
+function kg(w){ return w == null || w === '' ? '—' : (String(w).replace(/\.0$/, '') + ' kg'); }
+function setTxt(id, s){ if (s.skip) return 'Skipped'; const ex = EX[id]; const w = ex.bw && !s.performedAs ? 'Bodyweight' : kg(s.w); return w + ' × ' + (s.r == null ? '—' : s.r) + (s.lr ? ' (L ' + s.lr[0] + ' / R ' + s.lr[1] + ')' : ''); }
+function setsDone(h){ return h.ex.reduce(function(a, e){ return a + e.sets.filter(function(s){ return s.done; }).length; }, 0); }
+function setsRx(h){ return h.ex.reduce(function(a, e){ return a + e.rx.sets; }, 0); }
+function nextOf(sid){ return ORDER[(ORDER.indexOf(sid) + 1) % 4]; }
+
+// Double progression. Never changes weight on its own: it only labels.
+function recommend(prev, t, pain){
+  if (!prev) return { label:'Establish starting weight', cls:'', why:'First session. Pick a weight you can do for ' + t.lo + '–' + t.hi + ' reps at RIR 2–3.' };
+  const done = prev.sets.filter(function(s){ return s.done && !s.skip; });
+  if (!done.length) return { label:'Insufficient data', cls:'', why:'No completed sets last time.' };
+  if (done.some(function(s){ return s.rir == null || s.r == null; })) return { label:'Insufficient data', cls:'', why:'Reps or RIR missing last time.' };
+  if (pain || prev.pain) return { label:'Maintain weight', cls:'', why:'Discomfort reported, so no increase. Keep it pain-free.' };
+  const ws = done.map(function(s){ return Number(s.w) || 0; });
+  const mixed = Math.max.apply(null, ws) !== Math.min.apply(null, ws);
+  if (done.some(function(s){ return s.r < t.lo; })) return { label:'Consider reducing weight', cls:'amber', why:'Some sets fell below ' + t.lo + ' reps.' };
+  if (done.every(function(s){ return s.rir >= 4; })) return { label:'Review effort', cls:'amber', why:'Every set was RIR 4+. Push closer to RIR 2–3.' };
+  if (done.filter(function(s){ return s.rir === 0; }).length >= Math.ceil(done.length / 2)) return { label:'Review effort', cls:'amber', why:'Most sets went to failure. Aim for RIR 2–3.' };
+  const allTop = done.length >= t.sets && done.every(function(s){ return s.r >= t.hi; });
+  if (allTop && mixed) return { label:'Maintain weight', cls:'', why:'Weights were mixed last time. Repeat the lower weight on every set first.' };
+  if (allTop && done.every(function(s){ return s.rir >= 2; })) return { label:'Ready to increase', cls:'lime', why:'All sets reached ' + t.hi + ' reps at RIR 2+. Add the smallest step available.' };
+  if (allTop) return { label:'Maintain weight', cls:'', why:'Top reps reached, but at RIR 0–1. Repeat the weight.' };
+  return { label:'Maintain weight', cls:'', why:'Add reps until every set reaches ' + t.hi + '.' };
+}
+
+// ---------- Demo data (clearly marked, never mixed with real data) ----------
+const BASE = { icp:40, lpd:45, csr:35, pdf:35, clr:5, ezc:20, sbp:20, hack:60, llc:30, lext:35, calf:16, crunch:25, fcp:40, crf:5, mpc:25, tri:7.5, rdl:16, lp:100, hip:50, hkr:0, rez:15, dwe:6 };
+function demoData(){
+  const start = iso(addD(sod(new Date()), -11));
+  const plan = [[0,'UA'],[1,'LA'],[3,'UB'],[4,'LB'],[7,'UA'],[8,'LA',true],[10,'UB']];
+  const hist = plan.map(function(p, k){
+    const sid = p[1], short = !!p[2], round = k >= 4 ? 1 : 0;
+    const ex = TEMPLATES[sid].map(function(t, j){
+      const sets = [];
+      for (let i = 0; i < t.sets; i++) {
+        const cut = short && j >= 3;
+        const r = round ? Math.min(t.hi, t.lo + 3 + (i === 0 ? 1 : 0) + (j % 2)) : t.lo + 2 - i;
+        sets.push(cut ? { w:null, r:null, rir:null, done:false, skip:false } : { w: BASE[t.id], r: (t.id === 'icp' && round) ? t.hi : r, rir: i === t.sets - 1 ? 2 : 3, done:true, skip:false });
+      }
+      return { id:t.id, rx:Object.assign({}, t), sets:sets, pain:false };
+    });
+    const h = { id:'demo' + k, sid:sid, date: iso(addD(piso(start), p[0])), dur: short ? 34 : estMin(sid) - 3, ex:ex, notes: short ? 'Short on time, stopped after leg extension.' : '', short:short, demo:true };
+    return h;
+  });
+  return { start:start, phase:0, next:'LB', history:hist, acts:[{ id:'a1', type:'Padel', min:90, int:'Moderate', date: iso(addD(piso(start), 5)), demo:true }], cardio:{}, recovery:null, cfg:{} };
+}
+function emptyData(){ return { start:'2026-12-06', timelineFixed121:true, phase:0, next:'UB', history:[], acts:[], cardio:{}, recovery:null, cfg:{} }; }
+
+class Component extends DCLogic {
+  constructor(props){ super(props); this.state = this.initial(); }
+  initial(){
+    const saved = window.__better90Saved;
+    const base = { screen:'home', sheet:null, demo:false, dsDemo:demoData(), dsReal:emptyData(), wk:null, rest:null, fastDay:null, photos:{}, sum:null, sess:null, sdEdit:false, sdDraft:null, warmOpen:false, lastOpen:false, ovSid:null, ca:{ type:'Treadmill', min:20, int:null }, cf:null, toast:null, phKey:null, phEx:null, dtId:null, lastBackup:null, now:Date.now() };
+    if (saved) return Object.assign(base, saved, { screen:saved.cardioDraft?'postCardio':'home', sheet:null, toast:null, now:Date.now() });
+    return base;
+  }
+  componentDidMount(){ this.timer = setInterval(() => this.tick(), 1000);this.visibilityHandler=()=>{this.lastRestRemaining=null;};document.addEventListener('visibilitychange',this.visibilityHandler); }
+  componentWillUnmount(){ clearInterval(this.timer); clearTimeout(this.toastT);document.removeEventListener('visibilitychange',this.visibilityHandler); }
+  tick(){const now=Date.now(),r=this.state.rest,left=r?(r.paused!=null?r.paused:r.end-now):null;
+    if(left!=null&&r.paused==null&&this.lastRestRemaining>0&&left<=0&&!document.hidden&&this.ds().restSound&&this.audioCtx){try{const o=this.audioCtx.createOscillator(),g=this.audioCtx.createGain();o.connect(g);g.connect(this.audioCtx.destination);o.frequency.value=660;g.gain.setValueAtTime(.12,this.audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,this.audioCtx.currentTime+.25);o.start();o.stop(this.audioCtx.currentTime+.25);}catch(_){}}
+    this.lastRestRemaining=r&&r.paused==null?left:null;this.state.now=now;
+    const remaining=document.getElementById('rest-remaining'),status=document.getElementById('rest-status'),ring=document.getElementById('rest-ring');if(r&&remaining){remaining.textContent=left<=0?'+'+mmss(-left):mmss(left);if(status)status.textContent=left<=0?'REST DONE · NEXT SET':r.paused!=null?'REST · PAUSED':'REST';if(ring)ring.style.background='conic-gradient(#FF8463 '+Math.max(0,Math.min(100,left/(r.dur||1)*100))+'%, #E5E9F1 0)';}
+    const card=this.state.cardioDraft,post=document.getElementById('post-elapsed');if(post&&card){const elapsed=(Number.isFinite(card.elapsedMs)?card.elapsedMs:0)+(card.status==='running'&&Number.isFinite(card.startedAt)?Math.max(0,now-card.startedAt):0);post.textContent=mmss(elapsed);}
+    const clock=document.getElementById('workout-clock');if(clock&&this.state.wk)clock.textContent=SESS[this.state.wk.sid].name+' · '+mmss(now-this.state.wk.start);
+  }
+  snapshot(s=this.state){return {demo:s.demo,dsDemo:s.dsDemo,dsReal:s.dsReal,wk:s.wk,rest:s.rest,fastDay:s.fastDay,lastBackup:s.lastBackup,sum:s.sum,cardioDraft:s.cardioDraft||null};}
+  save(){ return window.__better90Storage.save(this.snapshot()).then(()=>{if(this.state.storageError)this.setState({storageError:false});}).catch(e=>{this.setState({storageError:true,storageErrorText:/another app window/i.test(e.message)?'Data changed in another app window. Export your changes before reopening.':'Keep this screen open, retry or export a backup.'});}); }
+  up(p, cb){ this.setState(p, () => { this.save(); if (cb) cb(); }); }
+  toast(t){ clearTimeout(this.toastT); this.setState({ toast:t }); this.toastT = setTimeout(() => this.setState({ toast:null }), 2400); }
+  ds(){ return this.state.demo ? this.state.dsDemo : this.state.dsReal; }
+  dsPatch(p){ const k = this.state.demo ? 'dsDemo' : 'dsReal'; const o = {}; o[k] = Object.assign({}, this.ds(), p); return o; }
+  dayNum(){ const f=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'});const parts=Object.fromEntries(f.formatToParts(new Date()).map(p=>[p.type,p.value]));const today=Date.UTC(+parts.year,+parts.month-1,+parts.day);const a=String(this.ds().start).split('-').map(Number);return Math.min(90,Math.max(1,Math.floor((today-Date.UTC(a[0],a[1]-1,a[2]))/DAY)+1)); }
+  photoKey(id){ const m=EX[id]?.m; return m && m!=='TBC' ? 'equipment:'+m : 'exercise:'+id; }
+  photoFor(id){ const ex = EX[id]; const own = this.state.photos[this.photoKey(id)] || this.state.photos[id] || this.state.photos[ex.m]; if (own) return { url:own, alt:ex.name + ' (your photo)', credit:'Your photo · stored on this iPhone only', own:true }; return ex.ph ? PHOTOS[ex.ph] : null; }
+  prevFor(id){ const H = this.ds().history; for (let i = H.length - 1; i >= 0; i--) { const e = H[i].ex.find(function(x){ return x.id === id && x.sets.some(function(s){ return s.done && !s.performedAs; }); }); if (e) return { e:Object.assign({},e,{sets:e.sets.filter(s=>!s.performedAs)}), date:H[i].date }; } return null; }
+  prevSubFor(id, sub){ const key=x=>String(x||'').trim().toLowerCase(); const history=this.ds().history; for(let i=history.length-1;i>=0;i--){for(const e of history[i].ex){if(e.id!==id)continue;const sets=e.sets.filter(s=>s.done && key(s.performedAs)===key(sub.name) && key(s.performedLoading)===key(sub.loading));if(sets.length)return {e:Object.assign({},e,{sets}),date:history[i].date};}}return null; }
+
+  newWk(sid){ const seated=!!this.ds().cfg?.crunch?.approvedAlternative;return { sid:sid, start:Date.now(), i:0, ex: TEMPLATES[sid].map(function(t){ const s = []; for (let i = 0; i < t.sets; i++) s.push({ w:null, r:null, rir:null, done:false, skip:false }); const item={ id:t.id, rx:Object.assign({}, t), sets:s, pain:false };if(t.id==='crunch'&&seated)item.substitution={name:'Seated Abdominal Crunch Machine',reason:'Coach-approved alternative',loading:'Machine',unilateral:false};return item; }), edit:null, ed:null, sides:false, notes:'' }; }
+  cur(wk){ const e = wk.ex[wk.i]; return wk.edit != null ? wk.edit : e.sets.findIndex(function(s){ return !s.done && !s.skip; }); }
+  edFor(wk, k){ const e = wk.ex[wk.i]; const s = e.sets[k]; const draft=wk.drafts?.[wk.i+':'+k]; if(draft)return draft; if (s && s.done) return { w:s.w, r:s.r, rir:s.rir, effort:s.effort||null, l:s.lr ? s.lr[0] : null, rt:s.lr ? s.lr[1] : null };
+    let w = null; const cfg=(this.ds().cfg||{})[e.id]||{};for (let j = k - 1; j >= 0; j--) { const s=e.sets[j],c=s.context;if (s.done && !s.performedAs && !e.substitution && cfg.confirmed && c && c.equipmentId===EX[e.id].m && c.loading===cfg.loading && (c.seat||'')===(cfg.seat||'')) { w=s.w;break; } }
+    if(w==null&&!e.substitution){const d=this.ds(),coach=d.coachTargets?.cycle===(Number(d.cycle)||2)?d.coachTargets.targets.find(x=>x.workout===wk.sid&&x.exercise===e.id):null;if(coach&&!e.pain)w=coach.weight;else{const result=window.__better90Targets.target({history:d.history,exerciseId:e.id,equipment:EX[e.id].m,loading:cfg.loading||'',seat:cfg.seat||'',confirmed:!!cfg.confirmed,weight:null,setNumber:k+1,prescription:e.rx,pain:e.pain,reviews:d.contextReviews||{}});if(result.weight!=null&&!e.pain)w=result.weight;}}
+    return { w:w, r:null, rir:null, l:null, rt:null }; }
+  ed(){ const wk = this.state.wk; const k = this.cur(wk); return wk.ed || this.edFor(wk, k < 0 ? 0 : k); }
+  setEd(p){ const wk = this.state.wk, k=this.cur(wk), ed=Object.assign({},this.ed(),p), drafts=Object.assign({},wk.drafts||{}); drafts[wk.i+':'+k]=ed; this.up({ wk: Object.assign({}, wk, { ed, drafts }) }); }
+  goEx(j){ if(this.state.wk.dropMode){this.toast('Finish the drop set first');return;} const wk = Object.assign({}, this.state.wk, { i:j, edit:null, ed:null }); this.up({ wk:wk, lastOpen:false }); }
+  startWk(sid){ if (this.state.wk && this.state.wk.sid !== sid) { this.toast('Finish or discard the unfinished workout first'); return; } this.up({ wk: this.state.wk || this.newWk(sid), screen:'workout', sheet:null, rest:this.state.rest, now:Date.now() }); }
+
+  async completeSet(withDrops=false){
+    if(this.savingSet)return;
+    const wk = this.state.wk; const e = wk.ex[wk.i]; const k = this.cur(wk); if (k < 0) return; const ed = this.ed(); const exd = EX[e.id];
+    const bodyweight = exd.bw && !e.substitution; const w = bodyweight ? 0 : (ed.w === '' || ed.w == null ? null : Number(ed.w));
+    let r = ed.r == null || ed.r === '' ? null : Number(ed.r);
+    const lr = wk.sides && ed.l != null && ed.rt != null ? [Number(ed.l), Number(ed.rt)] : null;
+    if (lr && r == null) r = Math.min(lr[0], lr[1]);
+    if ((!bodyweight && (w == null || !Number.isFinite(w) || w < 0)) || !Number.isInteger(r) || r < 1) { this.toast('Enter a valid weight and reps'); return; }
+    const sets = e.sets.slice(); const wasEdit = wk.edit != null; const config=(this.ds().cfg||{})[e.id]||{};const context=sets[k].done?sets[k].context:(config.confirmed && !e.substitution ? {exerciseId:e.id,equipmentId:exd.m,loading:config.loading,seat:config.seat||''} : null);sets[k] = Object.assign({}, sets[k], { w:w, r:r, rir:sets[k].rir ?? null, effort:ed.effort || null, done:true, skip:false, lr:lr, context, performedAs:sets[k].done ? (sets[k].performedAs || null) : (e.substitution ? e.substitution.name : null), performedLoading:sets[k].done ? (sets[k].performedLoading || '') : (e.substitution?.loading || '') });
+    if(!wasEdit){const guidance=this.renderVals();sets[k].targetAtLog={label:guidance.targetLabel,state:guidance.targetState,reps:guidance.targetReps,explanation:guidance.targetWhy};}
+    const ex = wk.ex.slice(); ex[wk.i] = Object.assign({}, e, { sets:sets });
+    const drafts=Object.assign({},wk.drafts||{});delete drafts[wk.i+':'+k];const nwk = Object.assign({}, wk, { ex:ex, drafts, edit:withDrops?k:null, ed:null, dropMode:withDrops, dropDraft:withDrops?{w:'',r:'',rir:''}:null });
+    const rest = withDrops ? null : wasEdit ? this.state.rest : { end: Date.now() + e.rx.rest * 1000, dur: e.rx.rest * 1000, paused:null };
+    this.savingSet=true;try{await window.__better90Storage.save(this.snapshot(Object.assign({},this.state,{wk:nwk})));this.setState({wk:nwk,storageError:false});if(rest!==this.state.rest)this.up({rest:rest,now:Date.now()});}catch(err){this.setState({storageError:true,storageErrorText:'Your set remains in the fields. Retry, then tap Complete set again, or export a backup.'});}finally{this.savingSet=false;}
+  }
+  skipSet(){ const wk = this.state.wk; const e = wk.ex[wk.i]; const k = this.cur(wk); if (k < 0) return; const sets = e.sets.slice(); sets[k] = { w:null, r:null, rir:null, done:false, skip:true }; const ex = wk.ex.slice(); ex[wk.i] = Object.assign({}, e, { sets:sets }); this.up({ wk: Object.assign({}, wk, { ex:ex, edit:null, ed:null }) }); }
+  counts(wk){ let d = 0, t = 0; wk.ex.forEach(function(e){ t += e.sets.length; d += e.sets.filter(function(s){ return s.done; }).length; }); return { d:d, t:t }; }
+  toReview(advance){ const wk = this.state.wk, end=Date.now(),elapsed=end-wk.start; const c = this.counts(wk); this.up({ sum:{ done:c.d, total:c.t, dur:Number.isFinite(elapsed)&&elapsed>=0&&elapsed<=8*3600000?Math.max(1,Math.round(elapsed/60000)):null,finishedAt:end,advance:advance, short: c.d < c.t }, screen:'review', sheet:null }); }
+  async saveWk(){
+    if(this.savingWorkout)return;this.savingWorkout=true;
+    const wk = this.state.wk, sm = this.state.sum; const D = this.ds(); if (!wk || !sm){this.savingWorkout=false;return;}
+    const h = { id:'w' + wk.start, sid:wk.sid, date: iso(new Date(wk.start)), dur:sm.dur, ex:wk.ex, notes:wk.notes || '', short:sm.short, demo:this.state.demo, cardio:wk.cardio?.status==='completed'||wk.cardio?.status==='skipped'?wk.cardio:null, cycle:D.trainingCycle?.number || null };
+    const hist = D.history.filter(function(x){ return x.id !== h.id; }).concat([h]);
+    const next = sm.advance ? nextOf(wk.sid) : wk.sid;const changes={history:hist,next:next};
+    if(sm.advance && D.trainingCycle && D.trainingCycle.slots?.[wk.sid]?.status==='pending'){const result=window.__better90Cycles.resolveSlot(D.trainingCycle,wk.sid,sm.short?'shortened':'completed');changes.trainingCycle=result.cycle;changes.cycle=result.cycle.number;if(result.finished)changes.cycleHistory=(D.cycleHistory||[]).concat([result.finished]);}
+    const oldCardio=wk.cardio&&['running','paused'].includes(wk.cardio.status)?Object.assign({},wk.cardio,{workoutId:h.id}):null;const patch=Object.assign(this.dsPatch(changes), { wk:null, rest:null, sum:null, screen:h.cardio?'home':'postCardio',cardioDraft:h.cardio?null:(oldCardio||{workoutId:h.id,status:'offered'}) });
+    try{await window.__better90Storage.save(this.snapshot(Object.assign({},this.state,patch)));this.setState(patch);this.toast(SESS[wk.sid].name + ' saved');}catch(e){this.setState({storageError:true,storageErrorText:'Your workout remains open. Retry saving or export a backup.'});}finally{this.savingWorkout=false;}
+  }
+  md(h){
+    const L = ['PROJECT 90 · ' + SESS[h.sid].name + ' · ' + fmtD(h.date) + (h.demo ? ' (DEMO DATA)' : ''), 'Duration ' + (h.dur==null?'not recorded':h.dur+' min') + ' · ' + setsDone(h) + ' of ' + setsRx(h) + ' working sets' + (h.short ? ' · shortened' : ''), ''];
+    h.ex.forEach(function(e, j){ L.push((j + 1) + '. ' + EX[e.id].name + ' (' + EX[e.id].m + ') · Rx ' + rxText(e.rx) + ', RIR ' + e.rx.rirMin + '–' + e.rx.rirMax + (e.pain ? ' · discomfort reported' : ''));
+      if(e.substitution) L.push('   Prescribed: '+EX[e.id].name+' · Substitute: '+e.substitution.name+' · Reason: '+(e.substitution.reason||'Not specified')+(e.substitution.loading?' · Loading: '+e.substitution.loading:''));
+      (e.warmups||[]).forEach((s,i)=>L.push('   Warm-up '+(i+1)+': '+s.w+' kg × '+s.r+' reps'));
+      e.sets.forEach(function(s, i){ L.push('   Set ' + (i + 1) + (s.performedAs?' ('+s.performedAs+')':'') + ': ' + (s.done ? setTxt(e.id, s) + (s.rir!=null?' @ RIR '+rirTxt(s.rir):s.effort?' · '+s.effort:'') : (s.skip ? 'skipped' : 'not done')));if(s.targetAtLog)L.push('     Guidance at logging: '+s.targetAtLog.state+' · '+s.targetAtLog.reps); (s.drops||[]).forEach(function(d,j){L.push('     Drop '+(j+1)+': '+d.w+' kg × '+d.r+' reps'+(d.rir!=null?' @ RIR '+rirTxt(d.rir):d.effort?' · '+d.effort:''));}); }); });
+    if (h.cardio && h.cardio.status === 'completed') L.push('', 'Cardio: ' + h.cardio.activity, 'Duration: ' + h.cardio.minutes + ' minutes', 'Status: Completed');
+    else if (h.cardio && h.cardio.status === 'skipped') L.push('', 'Cardio: Skipped');
+    if (h.notes) { L.push(''); L.push('Notes: ' + h.notes); }
+    return L.join('\n');
+  }
+  weekMd(){ const D = this.ds(); const a = iso(wkStart(new Date())); const hs = D.history.filter(function(h){ return h.date >= a; }); const acts = D.acts.filter(function(x){ return x.date >= a; });
+    const L = ['PROJECT 90 · Week of ' + fmtD(a) + ' · Day ' + this.dayNum() + ' of 90', hs.length + ' of 4 workouts', ''];
+    hs.forEach((h) => { L.push(this.md(h)); L.push(''); });
+    if (acts.length) { L.push('Cardio and sport:'); acts.forEach(function(x){ L.push('- ' + fmtD(x.date) + ': ' + x.type + (x.min ? ' ' + x.min + ' min' : '') + (x.int ? ', ' + x.int : '')); }); }
+    return L.join('\n'); }
+  copy(t){ const self = this; try { navigator.clipboard.writeText(t).then(function(){ self.toast('Copied · paste it into ChatGPT'); }, function(){ self.toast('Copy is blocked in this preview'); }); } catch (e) { this.toast('Copy is blocked in this preview'); } }
+  async backup(){ const data = { app:'PROJECT 90', schema:3, exportedAt:new Date().toISOString(), state:structuredClone(this.snapshot()) };
+    try { data.photos=await window.__better90Storage.exportPhotos(); const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type:'application/json' })); const a = document.createElement('a'); a.href = url; a.download = 'project90-backup-' + iso(new Date()) + '.json'; a.click(); setTimeout(function(){ URL.revokeObjectURL(url); }, 1000); this.up({ lastBackup:Date.now() }); this.toast('Backup exported'); } catch (e) { this.toast('Backup failed; try again'); } }
+  onPhoto(file){ const self = this; const key = this.state.phEx; if (!file || !key) return; const rd = new FileReader();
+    rd.onload = function(){ const img = new Image(); img.onload = function(){ const s = Math.min(1, 900 / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); c.toBlob(function(blob){ if(!blob){self.toast('Could not process photo');return;} const photoKey=self.photoKey(key);window.__better90Storage.savePhoto(photoKey,blob).then(function(){const photos=Object.assign({},self.state.photos);photos[photoKey]=URL.createObjectURL(blob);self.up({photos:photos,sheet:null});self.toast('Photo saved on this iPhone');}).catch(function(){self.toast('Could not save photo');}); }, 'image/jpeg', 0.82); }; img.src = String(rd.result); };
+    rd.readAsDataURL(file); }
+
+  scenario(n){
+    const self = this; const fresh = demoData(); const base = { demo:true, dsDemo:fresh, wk:null, rest:null, sum:null, sheet:null, fastDay:null, sdEdit:false, lastOpen:false, warmOpen:false };
+    const wkWith = function(sid, doneEx, doneSets, opt){ const wk = self.newWk(sid); for (let j = 0; j < doneEx; j++) wk.ex[j].sets = wk.ex[j].sets.map(function(s, i){ return { w: BASE[wk.ex[j].id], r: wk.ex[j].rx.hi - i, rir: 2 + (i % 2), done:true, skip:false }; });
+      for (let i = 0; i < doneSets; i++) { const e = wk.ex[doneEx]; e.sets[i] = { w: BASE[e.id] + 2.5, r: e.rx.lo + 3, rir:2, done:true, skip:false }; }
+      wk.i = Math.min(doneEx, wk.ex.length - 1); wk.start = Date.now() - (opt && opt.min || 24) * 60000; return wk; };
+    const today = iso(new Date());
+    const S = {
+      1: { screen:'home' },
+      2: { screen:'home', wk: wkWith('LB', 2, 1) },
+      3: function(){ const d = demoData(); d.history.push(Object.assign({}, d.history[d.history.length - 1], { id:'demo-t', sid:'LB', date:today, ex: TEMPLATES.LB.map(function(t){ const s = []; for (let i = 0; i < t.sets; i++) s.push({ w:BASE[t.id], r:t.lo + 2, rir:2, done:true, skip:false }); return { id:t.id, rx:Object.assign({}, t), sets:s, pain:false }; }), short:false, notes:'' })); d.next = 'UA'; return { screen:'home', dsDemo:d }; },
+      4: function(){ const d = demoData(); d.recovery = today; return { screen:'home', dsDemo:d }; },
+      5: { screen:'train' },
+      6: { screen:'overview', ovSid:'LB' },
+      7: { screen:'workout', wk: wkWith('LB', 0, 0, { min:2 }) },
+      8: { screen:'workout', wk: wkWith('LB', 0, 1, { min:6 }) },
+      9: function(){ return { screen:'workout', wk: wkWith('LB', 0, 1, { min:6 }), rest:{ end: Date.now() + 135000, dur:180000, paused:null } }; },
+      10: { screen:'overview', ovSid:'LB', sheet:'photo', phEx:'lp' },
+      11: { screen:'workout', wk: wkWith('LB', 1, 1), sheet:'details', dtId:'lp', phEx:'lp' },
+      12: { screen:'workout', wk: wkWith('LB', 5, 0, { min:48 }), sheet:'finish' },
+      13: function(){ const wk = wkWith('LB', 6, 0, { min:52 }); return { screen:'review', wk:wk, sum:{ done:11, total:11, dur:52, advance:true, short:false } }; },
+      14: { screen:'progress' },
+      15: { screen:'history' },
+      16: { screen:'session', sess:'demo6', sdEdit:true },
+      17: { screen:'settings' },
+      18: { screen:'advanced' },
+      19: { screen:'home', sheet:'cardio' },
+      's1': { screen:'progress', demo:false, dsReal:emptyData() },
+      's2': { screen:'workout', demo:false, dsReal:emptyData(), wk:null, _wkSid:'UA' },
+      's3': { screen:'workout', wk: wkWith('LB', 0, 0, { min:2 }), lastOpen:true },
+      's4': { screen:'workout', wk: wkWith('LB', 0, 1, { min:6 }) },
+      's5': function(){ const wk = wkWith('LB', 0, 1, { min:8 }); wk.ex[0].sets[1] = { w:null, r:null, rir:null, done:false, skip:true }; return { screen:'workout', wk:wk }; },
+      's6': { screen:'home', wk: wkWith('LB', 2, 1) },
+      's7': { screen:'session', sess:'demo5', sdEdit:false },
+      's8': { screen:'home', fastDay:today },
+      's9': function(){ const d = demoData(); d.acts.push({ id:'a2', type:'Padel', min:90, int:'Hard', date:today, demo:true }); return { screen:'home', dsDemo:d }; },
+      's10': function(){ const d = demoData(); d.recovery = today; return { screen:'home', dsDemo:d }; }
+    };
+    let s = S[n]; if (typeof s === 'function') s = s(); s = Object.assign({}, base, s);
+    if (s._wkSid) { s.wk = this.newWk(s._wkSid); delete s._wkSid; }
+    this.up(s);
+  }
+
+  renderVals(){
+    const st = this.state, self = this, now = st.now || Date.now(); const D = this.ds(); const v = {};
+    const set = function(p){ return function(){ self.up(p); }; };
+    const sc = st.screen, wk = st.wk;
+    v.stop = function(e){ if (e && e.stopPropagation) e.stopPropagation(); };
+    v.isWorkout = sc === 'workout' && !!wk; v.isReview = sc === 'review' && !!st.sum && !!wk;v.isPostCardio=sc==='postCardio'&&!!st.cardioDraft;
+    v.isTrain = sc === 'train'; v.isOverview = sc === 'overview'; v.isProgress = sc === 'progress'; v.isHistory = sc === 'history';
+    v.isSession = sc === 'session' && D.history.some(function(h){ return h.id === st.sess; }); v.isSettings = sc === 'settings'; v.isAdvanced = sc === 'advanced';
+    v.isHome = !(v.isWorkout || v.isReview || v.isPostCardio || v.isTrain || v.isOverview || v.isProgress || v.isHistory || v.isSession || v.isSettings || v.isAdvanced);
+    v.showNav = v.isHome || v.isTrain || v.isProgress || v.isHistory || v.isSettings || v.isAdvanced;
+    v.navHome = v.isHome ? 'on' : ''; v.navTrain = v.isTrain ? 'on' : ''; v.navProg = (v.isProgress || v.isHistory) ? 'on' : ''; v.navSet = (v.isSettings || v.isAdvanced) ? 'on' : '';
+    v.goHome = set({ screen:'home', sheet:null }); v.goTrain = set({ screen:'train', sheet:null }); v.goProgress = set({ screen:'progress', sheet:null, sdEdit:false }); v.goSettings = set({ screen:'settings', sheet:null });
+    v.goHistory = set({ screen:'history' }); v.goAdvanced = set({ screen:'advanced' });v.openExerciseProgress=set({sheet:'exerciseProgress'});
+    v.demoOn = !!st.demo;
+    v.storageError=!!st.storageError;v.storageErrorText=st.storageErrorText||'';v.retryStorage=()=>self.save();
+
+    if(v.isPostCardio){
+      const c=st.cardioDraft,update=p=>self.up({cardioDraft:Object.assign({},self.state.cardioDraft,p),now:Date.now()});
+      v.postQuestion=c.status==='offered';v.postRunning=c.status==='running'||c.status==='paused';v.postStart=()=>update({status:'running',activity:'Treadmill',elapsedMs:0,startedAt:Date.now(),minutes:null});
+      const elapsed=Number.isFinite(c.elapsedMs)?c.elapsedMs:0,run=c.status==='running'&&Number.isFinite(c.startedAt)?Math.max(0,Date.now()-c.startedAt):0;
+      v.postElapsed=mmss(elapsed+run);v.postPauseLabel=c.status==='paused'?'Resume':'Pause';v.postPause=()=>update(c.status==='paused'?{status:'running',startedAt:Date.now()}:{status:'paused',elapsedMs:elapsed+run,startedAt:null});
+      v.postOptions=[...(c.activity&&!['Treadmill','StairMaster','Boxing'].includes(c.activity)?[c.activity]:[]),'Treadmill','StairMaster','Boxing'].map(x=>({value:x,selected:x===c.activity}));v.postActivity=e=>update({activity:e.target.value});v.postMinutes=c.minutes??'';v.postSetMinutes=e=>update({minutes:e.target.value});
+      const finish=async cardio=>{if(self.savingCardio)return;self.savingCardio=true;const d=self.ds(),history=d.history.map(h=>h.id===c.workoutId?Object.assign({},h,{cardio}):h);if(!history.some(h=>h.id===c.workoutId)){self.toast('Saved workout not found');self.savingCardio=false;return;}const patch=Object.assign(self.dsPatch({history}),{cardioDraft:null,screen:'home'});try{await window.__better90Storage.save(self.snapshot(Object.assign({},self.state,patch)));self.setState(patch);self.toast(cardio.status==='completed'?'Cardio saved':'Workout saved');}catch(e){self.toast('Cardio could not be saved. Your workout is safe; retry.');}finally{self.savingCardio=false;}};
+      v.postSkip=()=>finish({status:'skipped'});v.postFinish=()=>{const latest=self.state.cardioDraft,ms=(Number.isFinite(latest.elapsedMs)?latest.elapsedMs:0)+(latest.status==='running'&&Number.isFinite(latest.startedAt)?Math.max(0,Date.now()-latest.startedAt):0),n=latest.minutes==null||latest.minutes===''?Math.round(ms/60000):Number(latest.minutes);if(!Number.isFinite(n)||n<0||n>1440){self.toast('Enter a valid duration');return;}finish({status:'completed',activity:latest.activity,minutes:n,elapsedMs:ms});};
+    }
+
+    // ---- project header
+    const today = new Date(), todayIso = iso(today); const dn = this.dayNum();
+    v.todayDate = new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',weekday:'long',day:'numeric',month:'long'}).format(today);
+    v.dayNum = dn; v.weekNum = Math.ceil(dn / 7); v.phaseName = PHASES[D.phase || 0].name;v.dayDots=Array.from({length:90},(_,i)=>({cls:i+1===dn?'today':i+1<dn?'past':''}));
+    v.dayBar = 'height:100%;border-radius:2px;background:#D5F76B;width:' + (dn / 90 * 100).toFixed(1) + '%';
+
+    // ---- next / resume
+    const nx = D.next; v.nextName = SESS[nx].name; v.nextEmph = SESS[nx].emph;
+    v.cycleTracked=!!D.trainingCycle;v.trackedCycle=D.trainingCycle?.number;v.cycleRows=D.trainingCycle?ORDER.map(id=>({label:SESS[id].name+' · '+(D.trainingCycle.slots[id]?.status||'pending')})):[];const previousCycle=(D.cycleHistory||[]).at(-1);v.cyclePrevious=previousCycle?'Cycle '+previousCycle.number+' · '+(previousCycle.fullyCompleted?'all workouts completed':'contains skipped or shortened workouts'):'';
+    v.showReconcile=false;
+    v.skipWorkout=function(){const reason=prompt('Optional reason for skipping '+SESS[nx].name+':','');if(reason===null)return;if(!confirm('Skip '+SESS[nx].name+' without recording a workout?'))return;const cycles=window.__better90Cycles,cycle=D.trainingCycle||{number:Number(D.cycle)||2,slots:cycles.pendingSlots()};try{const result=cycles.resolveSlot(cycle,nx,'skipped',reason);const changes={next:nextOf(nx),trainingCycle:result.cycle,cycle:result.cycle.number};if(result.finished)changes.cycleHistory=(D.cycleHistory||[]).concat([result.finished]);self.up(self.dsPatch(changes));}catch(err){self.toast(err.message);}};
+    v.nextMeta = TEMPLATES[nx].length + ' exercises · ' + setCount(nx) + ' working sets · about ' + estMin(nx) + ' min';
+    v.nextPos = 'Session ' + (ORDER.indexOf(nx) + 1) + ' of 4';
+    const doneToday = D.history.filter(function(h){ return h.date === todayIso; });
+    v.nextLabel = doneToday.length ? 'Next time' : 'Up next';
+    v.recoveryOn = D.recovery === todayIso && !wk; v.recoveryOff = !v.recoveryOn && !wk && !doneToday.length;
+    v.resumeOn = !!wk; v.nextOn = !wk && !v.recoveryOn;
+    v.openNext = set({ screen:'overview', ovSid:nx, warmOpen:false });
+    if (wk) { const c = this.counts(wk); v.resumeName = SESS[wk.sid].name; v.resumeMeta = 'Exercise ' + (wk.i + 1) + ' of ' + wk.ex.length + ' · ' + c.d + ' of ' + c.t + ' sets · started ' + Math.round((now - wk.start) / 60000) + ' min ago'; }
+    v.resumeWk = set({ screen:'workout' });
+    v.askDiscard = set({ sheet:'confirm', cf:'discard' });
+    v.setRecovery = function(){ self.up(self.dsPatch({ recovery: todayIso })); };
+    v.undoRecovery = function(){ self.up(self.dsPatch({ recovery: null })); };
+
+    // ---- cardio card
+    const lastToday = doneToday[doneToday.length - 1];
+    const cg = lastToday ? CARDIO[lastToday.sid] : CARDIO.flex;
+    v.cardioCardOn = !v.recoveryOn; v.cardioTitle = cg.t; v.cardioSub = cg.s;
+    const cstate = (D.cardio || {})[todayIso]; const actToday = D.acts.filter(function(a){ return a.date === todayIso; });
+    v.cardioDone = !!cstate || actToday.length > 0; v.cardioOpen = !v.cardioDone;
+    v.cardioDoneTag = actToday.length ? actToday[actToday.length - 1].type + (actToday[actToday.length - 1].min ? ' · ' + actToday[actToday.length - 1].min + ' min' : '') : (cstate === 'skip' ? 'Skipped' : 'Done');
+    const cset = function(val){ return function(){ const c = Object.assign({}, D.cardio || {}); if (val) c[todayIso] = val; else delete c[todayIso]; const p = self.dsPatch({ cardio:c }); if (!val) p[st.demo ? 'dsDemo' : 'dsReal'].acts = D.acts.filter(function(a){ return a.date !== todayIso; }); self.up(p); }; };
+    v.cardioMark = cset('done'); v.cardioSkip = cset('skip'); v.cardioUndo = cset(null);
+    v.openCardio = set({ sheet:'cardio', ca:{ type:'Treadmill', min:20, int:null } });
+    v.padelWarn = D.acts.some(function(a){ return (a.type === 'Padel' || a.type === 'Tennis') && a.int === 'Hard' && (sod(today) - piso(a.date)) <= DAY; }) && SESS[nx].lower;
+
+    // ---- week strip (sequence slots, flexible days never look failed)
+    const ws = iso(wkStart(today)); const weekH = D.history.filter(function(h){ return h.date >= ws; });
+    v.weekCount = Math.min(4, weekH.length) + ' of 4';
+    let seq = nx; const slots = [];
+    for (let i = 0; i < 4; i++) { const h = weekH[i]; if (h) slots.push({ code: SESS[h.sid].name.replace('Upper ', 'U').replace('Lower ', 'L'), state: h.short ? 'Shortened' : D3[piso(h.date).getDay()], style: h.short ? 'background:rgba(213,247,107,.12);color:#D5F76B;box-shadow:inset 0 0 0 1px rgba(213,247,107,.45)' : 'background:#D5F76B;color:#101214' });
+      else { slots.push({ code: SESS[seq].name.replace('Upper ', 'U').replace('Lower ', 'L'), state: i === weekH.length ? 'Next' : 'Upcoming', style: i === weekH.length ? 'background:#22262A;color:#F5F5F5;box-shadow:inset 0 0 0 1.5px #F5F5F5' : 'background:#22262A;color:#8B9199' }); seq = nextOf(seq); } }
+    v.slots = slots;
+
+    // ---- fasting
+    v.fastOn = st.fastDay === todayIso; v.fastCls = v.fastOn ? 'on' : ''; v.fastAria = v.fastOn ? 'true' : 'false';
+    v.fastSub = v.fastOn ? 'Reminder on for today' : 'Turn on for a gentle training reminder';
+    v.toggleFast = function(){ self.up({ fastDay: v.fastOn ? null : todayIso }); };
+
+    // ---- train list
+    v.tpls = ORDER.map(function(sid){ const last = D.history.filter(function(h){ return h.sid === sid; }).pop();
+      return { name:SESS[sid].name, emph:SESS[sid].emph, isNext: sid === nx, meta: TEMPLATES[sid].length + ' exercises · ' + setCount(sid) + ' sets · ' + (last ? 'last ' + fmtD(last.date) : 'not done yet'),
+        style:'appearance:none;border:0;width:100%;text-align:left;color:#F5F5F5;padding:16px 18px;display:flex;align-items:center;gap:12px;border-radius:18px;' + (sid === nx ? 'box-shadow:inset 0 0 0 1px rgba(213,247,107,.45)' : ''),
+        open: function(){ self.up({ screen:'overview', ovSid:sid, warmOpen:false }); } }; });
+
+    // ---- overview
+    const os = st.ovSid || nx;
+    v.ovName = SESS[os].name; v.ovEmph = SESS[os].emph; v.ovMeta = TEMPLATES[os].length + ' exercises · ' + setCount(os) + ' working sets · about ' + estMin(os) + ' min';
+    v.ovBack = set({ screen: 'home' });
+    v.warmOpen = !!st.warmOpen; v.warmAria = v.warmOpen ? 'true' : 'false'; v.warmHint = v.warmOpen ? 'Hide' : '5 min · Show';
+    v.toggleWarm = set({ warmOpen: !st.warmOpen });
+    v.ovList = TEMPLATES[os].map(function(t){ const ph = self.photoFor(t.id); const ex = EX[t.id];
+      return { name:ex.name, rx: rxText(t) + ' reps', sub: 'Rest ' + Math.floor(t.rest / 60) + ':' + p2(t.rest % 60) + ' · Machine ' + ex.m, hasImg:!!ph, noImg:!ph, img: ph ? ph.url : '', alt: ph ? ph.alt : '',
+        zoom: function(){ self.up({ sheet:'photo', phEx:t.id }); }, add: function(){ self.up({ sheet:'pick', phEx:t.id }); } }; });
+    v.ovStartLabel = wk ? (wk.sid === os ? 'Resume workout' : 'Unfinished ' + SESS[wk.sid].name + ' first') : 'Start workout';
+    v.startWk = function(){ if (wk && wk.sid !== os) { self.up({ screen:'home' }); return; } self.startWk(os); };
+
+    // ---- active workout
+    if (wk) {
+      const e = wk.ex[wk.i], ex = EX[e.id], t = e.rx; const k = this.cur(wk); const ed = this.ed();
+      const el = Math.floor((now - wk.start) / 1000); v.elapsed = Math.floor(el / 60) + ':' + p2(el % 60);
+      v.wTitle = SESS[wk.sid].name; v.exNum = wk.i + 1; v.exTotal = wk.ex.length;
+      v.segs = wk.ex.map(function(x, j){ const d = x.sets.filter(function(s){ return s.done || s.skip; }).length; return { cls: j === wk.i ? 'cur' : (d === x.sets.length ? 'done' : (d ? 'part' : '')) }; });
+      const ph = e.substitution?null:this.photoFor(e.id); v.exHasImg = !!ph; v.exNoImg = !ph&&!e.substitution; v.exImg = ph ? ph.url : ''; v.exAlt = ph ? ph.alt : '';
+      v.zoomEx = set({ sheet:'photo', phEx:e.id }); v.addExPhoto = set({ sheet:'pick', phEx:e.id });
+      v.exName = e.substitution ? e.substitution.name + ' (for ' + ex.name + ')' : ex.name; v.exRx = rxText(t) + ' · RIR ' + t.rirMin + '–' + t.rirMax;
+      v.openRir = set({ sheet:'rir' }); v.openDetails = set({ sheet:'details', dtId:e.id, phEx:e.id });
+      const prev = e.substitution ? this.prevSubFor(e.id,e.substitution) : this.prevFor(e.id);
+      v.hasLast = !!prev; v.lastOpen = !!st.lastOpen && !!prev; v.lastToggle = v.lastOpen ? 'Less' : 'More';
+      if (prev) { const d = prev.e.sets.filter(function(s){ return s.done; }); const top = d.reduce(function(a, s){ return (s.w > a.w || (s.w === a.w && s.r > a.r)) ? s : a; }, d[0]);
+        v.lastLine = 'Last time: ' + (ex.bw ? 'Bodyweight' : kg(top.w)) + ' × ' + top.r;
+        v.lastRows = [fmtD(prev.date)].concat(prev.e.sets.map(function(s, i){ return 'Set ' + (i + 1) + ' · ' + (s.done ? setTxt(e.id, s) + ' · RIR ' + rirTxt(s.rir) : 'not done'); })); }
+      else { v.lastLine = 'First session — establish your starting weight.'; v.lastRows = []; }
+      v.toggleLast = function(){ if (prev) self.setState({ lastOpen: !st.lastOpen }); };
+      const cfg=(D.cfg||{})[e.id]||{}, loading=e.substitution ? (e.substitution.loading||'') : (cfg.loading||ex.load||'');
+      const coach=(!e.pain && !e.substitution && D.coachTargets && D.coachTargets.cycle === (Number(D.cycle)||2)) ? D.coachTargets.targets.find(x=>x.workout===wk.sid && x.exercise===e.id) : null;
+      const refWeight=ed.w==null||ed.w==='' ? (coach?coach.weight:null) : Number(ed.w);
+      const estimate=window.__better90Targets.target({history:e.substitution?[]:D.history,exerciseId:e.id,equipment:ex.m,variation:e.substitution?.name||'',loading:cfg.loading||'',seat:cfg.seat||'',confirmed:!!cfg.confirmed,weight:refWeight,setNumber:k+1,prescription:t,pain:e.pain,increment:cfg.step,reviews:D.contextReviews||{},earlierSets:e.sets.slice(0,Math.max(0,k)).filter(s=>!s.performedAs&&s.context&&s.context.equipmentId===ex.m&&s.context.loading===cfg.loading&&(s.context.seat||'')===(cfg.seat||''))});
+      const planned=!e.pain && coach && (ed.w==null||ed.w===''||Number(ed.w)===coach.weight);const setPlan=coach?.setTargets?.find(x=>x.set===k+1);
+      v.targetLabel=planned?'COACH TARGET':'TODAY’S TARGET';v.targetWeight=planned?kg(coach.weight):(ed.w!=null&&ed.w!==''?kg(Number(ed.w)):estimate.weight!=null?kg(estimate.weight):'Choose a weight');
+      v.targetReps=planned ? (setPlan?setPlan.repsMin+'–'+setPlan.repsMax:coach.repsMin+'–'+coach.repsMax)+' reps' : estimate.reps+' reps'+(estimate.estimated?' · estimated':'');
+      v.targetLoading=planned?coach.loading:loading;v.targetState=planned?coach.decision:estimate.state;v.targetWhy=planned?coach.explanation:estimate.explanation;
+      v.coachOriginal=coach&&!planned?'Coach plan: '+kg(coach.weight)+' · '+coach.repsMin+'–'+coach.repsMax+' reps':'';
+      v.targetCue=(ex.cues||[])[0]||'Move with control through a comfortable range.';
+      const pending=e.substitution?null:window.__better90Targets.pendingComparison({history:D.history,exerciseId:e.id,reviews:D.contextReviews||{}});v.comparePrompt=!!pending;v.compareDetail=pending?pending.date+' · '+pending.w+' kg × '+pending.r+'; current: machine '+ex.m+', '+(cfg.loading||ex.load)+(cfg.seat?', '+cfg.seat:'')+'.':'';
+      const review=function(decision){const current=self.ds(),config=(current.cfg||{})[e.id]||{},context={exerciseId:e.id,equipmentId:ex.m,loading:config.loading||ex.load,seat:config.seat||''};const reviews=Object.assign({},current.contextReviews||{});reviews[pending.sessionId+':'+e.id]={decision,context};const configurations=Object.assign({},current.cfg||{});if(decision==='same')configurations[e.id]=Object.assign({},config,{loading:context.loading,confirmed:true});self.up(self.dsPatch({contextReviews:reviews,cfg:configurations}));};
+      v.compareYes=()=>review('same');v.compareNo=()=>review('different');
+      const performances=e.substitution?[]:window.__better90Targets.performances({history:D.history,exerciseId:e.id,equipment:ex.m,loading:cfg.loading||'',seat:cfg.seat||'',confirmed:!!cfg.confirmed,setNumber:k+1,reviews:D.contextReviews||{}});v.showLastPerformance=false;v.showGraph=performances.length>=1;v.lastPerformance=performances.length?performances.at(-1).w+' kg × '+performances.at(-1).r+' · '+performances.at(-1).date:'';
+      const weights=performances.map(x=>x.w),min=Math.min(...weights),max=Math.max(...weights);v.graphPoints=performances.map((p,i)=>({x:12+i*276/(performances.length-1||1),y:max===min?43:70-(p.w-min)/(max-min)*56,label:p.date+' · '+p.w+' kg × '+p.r+(p.cycle?' · Cycle '+p.cycle:'')}));v.graphLines=v.graphPoints.slice(1).map((p,i)=>({x1:v.graphPoints[i].x,y1:v.graphPoints[i].y,x2:p.x,y2:p.y}));
+      if(performances.length>=2){const a=performances.at(-2),b=performances.at(-1);v.graphChange=b.w>a.w?'Load increased; compare reps and effort.':b.w<a.w?'Load decreased; compare reps and effort.':b.r>a.r?'More reps at the same load.':b.r<a.r?'Fewer reps at the same load.':'Same load and reps.';}
+      v.uniOn = ex.uni; v.sideCls = wk.sides ? 'on' : ''; v.toggleSides = function(){ self.up({ wk: Object.assign({}, wk, { sides: !wk.sides }) }); };
+      v.uniOn = e.substitution ? !!e.substitution.unilateral : ex.uni;
+      v.sidesOn = v.uniOn && wk.sides; v.bwOn = ex.bw && !e.substitution; v.bwOff = !v.bwOn;
+      v.wLabel = ex.bw ? 'Load' : 'Weight (kg)'; v.rLabel = 'Reps · target ' + t.lo + '–' + t.hi;
+      v.edW = ed.w == null ? '' : String(ed.w); v.edR = ed.r == null ? '' : String(ed.r); v.edL = ed.l == null ? '' : String(ed.l); v.edRt = ed.rt == null ? '' : String(ed.rt);
+      const step=Number(cfg.step);v.weightStepMissing=!(step>0) || !!e.substitution;v.weightDown=()=>self.setEd({w:Math.max(0,(Number(ed.w)||0)-step)});v.weightUp=()=>self.setEd({w:(Number(ed.w)||0)+step});
+      v.onW = function(ev){ self.setEd({ w: ev.target.value.replace(',', '.') }); const values=self.renderVals(); for(const [id,key] of [['target-label','targetLabel'],['target-reps','targetReps'],['target-state','targetState'],['target-why','targetWhy'],['target-weight','targetWeight'],['target-loading','targetLoading'],['target-coach','coachOriginal']]){const el=document.getElementById(id);if(el)el.textContent=values[key];} }; v.onR = function(ev){ self.setEd({ r: ev.target.value }); };
+      v.onL = function(ev){ self.setEd({ l: ev.target.value }); }; v.onRt = function(ev){ self.setEd({ rt: ev.target.value }); };
+      v.repDown = function(){ const r = ed.r == null || ed.r === '' ? t.lo : Number(ed.r) - 1; self.setEd({ r: Math.max(0, r) }); };
+      v.repUp = function(){ const r = ed.r == null || ed.r === '' ? t.lo : Number(ed.r) + 1; self.setEd({ r: r }); };
+      v.rirOpts = ['Easy','Challenging','Failure'].map(function(o){ return { label:o, cls: ed.effort === o ? 'on' : '', aria: ed.effort === o ? 'true' : 'false', pick: function(){ self.setEd({ effort:ed.effort===o?null:o }); } }; });
+      v.completeLabel = wk.edit != null ? 'Save changes' : 'Complete set & start rest';
+      v.warmLogOpen=!!st.warmLogOpen;v.warmLogLabel=st.warmLogOpen?'Hide warm-ups':'Log warm-up';v.toggleWarmLog=()=>self.setState({warmLogOpen:!self.state.warmLogOpen});v.warmWeight=wk.warmDraft?.w||'';v.warmReps=wk.warmDraft?.r||'';const setWarmDraft=p=>self.up({wk:Object.assign({},self.state.wk,{warmDraft:Object.assign({},self.state.wk.warmDraft,p)})});v.setWarmWeight=ev=>setWarmDraft({w:ev.target.value});v.setWarmReps=ev=>setWarmDraft({r:ev.target.value});
+      const writeWarm=change=>{const w=self.state.wk,exs=w.ex.slice(),item=Object.assign({},exs[w.i]);item.warmups=change((item.warmups||[]).slice());exs[w.i]=item;self.up({wk:Object.assign({},w,{ex:exs})});};v.warmRows=(e.warmups||[]).map((item,i)=>({text:'Warm-up '+(i+1)+' · '+item.w+' kg × '+item.r,remove:()=>writeWarm(rows=>rows.filter((_,j)=>j!==i))}));v.addWarmup=()=>{const draft=self.state.wk.warmDraft||{},weight=Number(draft.w),reps=Number(draft.r);if(draft.w==null||draft.w===''||draft.r==null||draft.r===''||!Number.isFinite(weight)||weight<0||!Number.isInteger(reps)||reps<1){self.toast('Enter warm-up weight and reps');return;}writeWarm(rows=>rows.concat([{w:weight,r:reps}]));setWarmDraft({w:'',r:''});};
+      v.completeSet = function(){ self.completeSet(); }; v.skipSet = function(){ self.skipSet(); };
+      v.dropActive = !!wk.dropMode; v.dropNotActive = !wk.dropMode;
+      v.prepareDrop = function(){ self.completeSet(true); };
+      const dd=wk.dropDraft || {w:'',r:'',rir:''}; v.dropWeight=dd.w; v.dropReps=dd.r; v.dropRir=dd.rir;
+      const setDropDraft=function(p){const cur=self.state.wk;self.up({wk:Object.assign({},cur,{dropDraft:Object.assign({},cur.dropDraft,p)})});};
+      v.onDropWeight=ev=>setDropDraft({w:ev.target.value}); v.onDropReps=ev=>setDropDraft({r:ev.target.value}); v.onDropRir=ev=>setDropDraft({rir:ev.target.value});
+      const drops=(k>=0 && e.sets[k].drops)||[];
+      const editDrops=function(change){const cur=self.state.wk, exs=cur.ex.slice(), exercise=Object.assign({},exs[cur.i]), sets=exercise.sets.slice(), s=Object.assign({},sets[cur.edit]); s.drops=change((s.drops||[]).slice()); sets[cur.edit]=s; exercise.sets=sets; exs[cur.i]=exercise; self.up({wk:Object.assign({},cur,{ex:exs})});};
+      v.dropRows=drops.map(function(d,i){return {label:'Drop '+(i+1)+' · '+d.w+' kg × '+d.r+(d.rir!=null?' · RIR '+d.rir:d.effort?' · '+d.effort:''), edit:function(){setDropDraft({w:String(d.w),r:String(d.r),effort:d.effort||null,index:i});},remove:function(){editDrops(x=>x.filter((_,j)=>j!==i));}};});
+      v.dropEfforts=['Easy','Challenging','Failure'].map(label=>({label,cls:dd.effort===label?'on':'',pick:()=>setDropDraft({effort:dd.effort===label?null:label})}));
+      v.saveDrop=function(){const cur=self.state.wk,d=cur.dropDraft||{}, w=Number(d.w), reps=Number(d.r);if(d.w===''||d.r===''||!Number.isFinite(w)||w<0||!Number.isInteger(reps)||reps<1){self.toast('Enter weight and reps');return;} editDrops(function(list){const old=Number.isInteger(d.index)?list[d.index]:null;const item={w:w,r:reps,rir:old?.rir??null,effort:d.effort||null};if(Number.isInteger(d.index))list[d.index]=item;else list.push(item);return list;});setDropDraft({w:'',r:'',rir:'',effort:null,index:null});};
+      v.finishDrops=function(){const cur=self.state.wk, exercise=cur.ex[cur.i];self.up({wk:Object.assign({},cur,{dropMode:false,dropDraft:null,edit:null,ed:null}),rest:{end:Date.now()+exercise.rx.rest*1000,dur:exercise.rx.rest*1000,paused:null},now:Date.now()});};
+      v.openSubstitute=function(){self.up({sheet:'substitute',subDraft:{name:e.substitution?.name||'',reason:e.substitution?.reason||'Equipment occupied',loading:e.substitution?.loading||'',unilateral:!!e.substitution?.unilateral,sets:t.sets,lo:t.lo,hi:t.hi,rest:t.rest}});};
+      v.setRows = e.sets.map(function(s, i){
+        const isCur = i === k; const rest = 'Rest ' + Math.floor(t.rest / 60) + ':' + p2(t.rest % 60);
+        if (isCur) return { isCur:true, isRow:false, n:i + 1, hint: s.done ? 'Editing' : rest };
+        if (s.done) return { isCur:false, isRow:true, n:i + 1, cls:'done', done:true, text: setTxt(e.id, s), right:s.rir!=null?'RIR '+rirTxt(s.rir):(s.effort||''), drops:(s.drops||[]).map((d,j)=>({label:'Drop '+(j+1)+' · '+d.w+' kg × '+d.r+(d.rir!=null?' · RIR '+d.rir:d.effort?' · '+d.effort:'')})), chkStyle:'background:#D5F76B', aria:'Set ' + (i + 1) + ' done. Tap to edit.', edit: function(){ self.up({ wk: Object.assign({}, wk, { edit:i, ed:null }) }); } };
+        if (s.skip) return { isCur:false, isRow:true, n:i + 1, cls:'skip', done:false, text:'Skipped', right:'Undo', chkStyle:'border:1.5px solid #5B616A', aria:'Set skipped. Tap to undo.', edit: function(){ const sets = e.sets.slice(); sets[i] = { w:null, r:null, rir:null, done:false, skip:false }; const exs = wk.ex.slice(); exs[wk.i] = Object.assign({}, e, { sets:sets }); self.up({ wk: Object.assign({}, wk, { ex:exs, edit:null, ed:null }) }); } };
+        return { isCur:false, isRow:true, n:i + 1, cls:'fut', done:false, text: t.lo + '–' + t.hi + ' reps', right:'', chkStyle:'border:1.5px solid #3A3F46', aria:'Set ' + (i + 1) + ', not started', edit: function(){} };
+      });
+      v.exAllDone = k < 0;
+      v.prevDis = wk.i === 0; v.prevEx = function(){ if (wk.i > 0) self.goEx(wk.i - 1); };
+      const last = wk.i === wk.ex.length - 1; v.nextExLabel = last ? 'Review workout' : 'Continue ›'; v.nextCls = (k < 0) ? 'bp' : 'bs';v.upcomingLabel=last?'WORKOUT':'UP NEXT';v.upcomingName=last?'Review and save':EX[wk.ex[wk.i+1].id].name;
+      v.nextEx = function(){ if (!last) self.goEx(wk.i + 1); else v.askFinish(); };
+      v.minimize = set({ screen:'home' });
+      v.askFinish = function(){ if(wk.dropMode){self.toast('Finish the drop set first');return;} const c = self.counts(wk); if (c.d < c.t) self.up({ sheet:'finish' }); else self.toReview(true); };
+      v.openExerciseList=()=>self.up({sheet:'exerciseList'});v.workoutList=wk.ex.map((item,i)=>{const ph=item.substitution?null:self.photoFor(item.id),done=item.sets.filter(s=>s.done).length;return {name:item.substitution?item.substitution.name:EX[item.id].name,hasPhoto:!!ph,noPhoto:!ph,photo:ph?.url||'',status:done===item.sets.length?'Completed':done?'In progress':'Not started',count:done+' / '+item.sets.length,open:()=>{if(self.state.wk.dropMode){self.toast('Finish the drop set first');return;}self.goEx(i);self.setState({sheet:null});}};});v.listFinish=()=>{self.setState({sheet:null});v.askFinish();};
+      const c = this.counts(wk); v.fnLeft = (c.t - c.d) + ' set' + (c.t - c.d === 1 ? '' : 's'); v.fnDone = c.d + ' of ' + c.t; v.fnName = SESS[wk.sid].name; v.fnNextName = SESS[nextOf(wk.sid)].name;
+      v.finAdvance = function(){ self.toReview(true); }; v.finKeep = function(){ self.toReview(false); };
+      // rest
+      const r = st.rest; v.restOn = !!r;
+      if (r) { const left = r.paused != null ? r.paused : r.end - now; const over = left <= 0;
+        v.restRingStyle = 'background:conic-gradient(#D5F76B ' + Math.max(0, Math.min(100, left / (r.dur || 1) * 100)) + '%, #3b4431 0)'; v.restTime = over ? '+' + mmss(-left) : mmss(left); v.restLbl = over ? 'REST DONE · NEXT SET' : (r.paused != null ? 'REST · PAUSED' : 'REST'); v.restLblColor = over ? '#D5F76B' : '#9CA3AF';
+        v.restPauseLbl = r.paused != null ? 'Resume' : 'Pause';
+        v.restPause = function(){ if (r.paused != null) self.up({ rest: Object.assign({}, r, { end: Date.now() + r.paused, paused:null }) }); else self.up({ rest: Object.assign({}, r, { paused: r.end - Date.now() }) }); };
+        v.restAdd = function(){ if (r.paused != null) self.up({ rest: Object.assign({}, r, { paused: r.paused + 30000 }) }); else self.up({ rest: Object.assign({}, r, { end: Math.max(Date.now(), r.end) + 30000 }) }); };
+        v.restSkip = set({ rest:null }); }
+      // review
+      if (st.sum) { v.rvTitle = SESS[wk.sid].name + ' complete'; v.rvSets = st.sum.done + ' of ' + st.sum.total; v.rvDur = st.sum.dur==null?'Not recorded':st.sum.dur + ' min'; v.rvShort = st.sum.short; v.rvNext = SESS[st.sum.advance ? nextOf(wk.sid) : wk.sid].name; v.rvNotes = wk.notes || '';
+        v.rvExercises=wk.ex.filter(x=>x.sets.some(s=>s.done)).map(x=>({name:x.substitution?.name||EX[x.id].name,sets:x.sets.flatMap((set,i)=>set.done?[{text:'Set '+(i+1)+' · '+setTxt(x.id,set)},...(set.drops||[]).map((d,j)=>({text:'Drop '+(j+1)+' · '+d.w+' kg × '+d.r}))]:[])}));
+        v.onNotes = async function(ev){const revision=self.noteRevision=(self.noteRevision||0)+1;self.setState({wk:Object.assign({},self.state.wk,{notes:ev.target.value})});const status=document.getElementById('notes-save-status');if(status)status.textContent='Saving draft…';try{await window.__better90Storage.save(self.snapshot());if(revision===self.noteRevision&&status)status.textContent='Draft saved';}catch(err){if(status)status.textContent='Could not save draft. Retry or export a backup.';}}; v.saveWk = function(){ self.saveWk(); }; v.backToWk = set({ screen:'workout', sum:null });
+        const cardio = wk.cardio || null;
+        const cardioWrite = function(c){ self.up({wk:Object.assign({}, self.state.wk, {cardio:c}), now:Date.now()}); };
+        const elapsedMs = cardio ? (cardio.elapsedMs || 0) + (cardio.status === 'running' ? Math.max(0, Date.now() - cardio.startedAt) : 0) : 0;
+        v.cardioRecommendation = (CARDIO[wk.sid] || CARDIO.flex).s;
+        v.cardioQuestion = !cardio; v.cardioRunning = !!cardio && (cardio.status === 'running' || cardio.status === 'paused');
+        v.cardioFinished = !!cardio && (cardio.status === 'completed' || cardio.status === 'skipped'); v.cardioReady = v.cardioFinished;
+        v.startCardio = function(){ cardioWrite({status:'running',activity:'Incline treadmill',elapsedMs:0,startedAt:Date.now(),minutes:null}); };
+        v.skipCardio = function(){ cardioWrite({status:'skipped'}); };
+        v.cardioOptions = ['Incline treadmill','StairMaster','Walking','Other'].map(function(x){ return {value:x,selected:cardio && cardio.activity === x}; });
+        v.cardioElapsed = mmss(elapsedMs); v.cardioPauseLabel = cardio && cardio.status === 'paused' ? 'Resume' : 'Pause';
+        v.cardioPause = function(){ const c=self.state.wk.cardio; const ms=(c.elapsedMs||0)+(c.status==='running'?Math.max(0,Date.now()-c.startedAt):0); cardioWrite(Object.assign({},c,{elapsedMs:ms,startedAt:c.status==='running'?null:Date.now(),status:c.status==='running'?'paused':'running'})); };
+        v.cardioActivity = function(ev){ cardioWrite(Object.assign({},self.state.wk.cardio,{activity:ev.target.value})); };
+        v.cardioMinutes = cardio && cardio.minutes != null ? String(cardio.minutes) : '';
+        v.cardioSetMinutes = function(ev){ cardioWrite(Object.assign({},self.state.wk.cardio,{minutes:ev.target.value})); };
+        v.finishCardio = function(){ const c=self.state.wk.cardio; const ms=(c.elapsedMs||0)+(c.status==='running'?Math.max(0,Date.now()-c.startedAt):0); const minutes=c.minutes === '' || c.minutes == null ? Math.round(ms/60000) : Number(c.minutes); if(!Number.isFinite(minutes)||minutes<0||minutes>1440){self.toast('Enter a valid duration');return;} cardioWrite(Object.assign({},c,{status:'completed',minutes:minutes,elapsedMs:ms,startedAt:null})); };
+        v.cardioSummary = cardio && cardio.status==='completed' ? cardio.activity+' · '+cardio.minutes+' min' : 'No cardio';
+      }
+    }
+
+    // ---- progress
+    const H = D.history.slice().reverse();
+    v.histEmpty = !H.length; v.histHas = H.length > 0; v.histCount = H.length; v.moreHist = H.length > 4;
+    const rowOf = function(h){ return { name:SESS[h.sid].name, short:h.short, meta: fmtD(h.date) + ' · ' + (h.dur==null?'duration not recorded':h.dur+' min') + (h.demo ? ' · demo' : ''), sets: setsDone(h) + '/' + setsRx(h) + ' sets', open: function(){ self.up({ screen:'session', sess:h.id, sdEdit:false, sdBack: st.screen }); } }; };
+    v.recent = H.slice(0, 4).map(rowOf);
+    v.copyWeek = function(){ self.copy(self.weekMd()); };
+    const groups = []; H.forEach(function(h){ const w = iso(wkStart(piso(h.date))); let g = groups.find(function(x){ return x.k === w; }); if (!g) { g = { k:w, label:'Week of ' + fmtD(w), items:[] }; groups.push(g); } g.items.push(rowOf(h)); });
+    v.histWeeks = groups;
+
+    // ---- session detail / edit
+    const sh = D.history.find(function(h){ return h.id === st.sess; });
+    if (sh) { const editing = !!st.sdEdit;
+      v.sdName = SESS[sh.sid].name; v.sdShort = sh.short; v.sdDemo = !!sh.demo; v.sdMeta = fmtD(sh.date) + ' · ' + (sh.dur==null?'duration not recorded':sh.dur+' min') + ' · ' + setsDone(sh) + ' of ' + setsRx(sh) + ' working sets';
+      v.sdHasNotes = !!sh.notes; v.sdNotes = sh.notes; v.sdEditLbl = editing ? 'Done' : 'Edit'; v.sdEditing = editing; v.sdViewing = !editing;
+      v.sdHasCardio=sh.cardio?.status==='completed';v.sdCardio=v.sdHasCardio?sh.cardio.activity+' · '+sh.cardio.minutes+' min':'';v.correctCardio=async()=>{const value=prompt('Actual cardio duration in minutes',String(sh.cardio.minutes));if(value===null)return;const n=Number(value);if(value.trim()===''||!Number.isFinite(n)||n<0||n>1440){self.toast('Enter a valid duration');return;}const history=self.ds().history.map(h=>h.id===sh.id?Object.assign({},h,{cardio:Object.assign({},h.cardio,{minutes:n})}):h),patch=self.dsPatch({history});try{await window.__better90Storage.save(self.snapshot(Object.assign({},self.state,patch)));self.setState(patch);self.toast('Cardio updated');}catch(err){self.toast('Could not save cardio; workout unchanged');}};
+      v.sdBack = set({ screen: st.sdBack === 'history' ? 'history' : 'progress', sdEdit:false,sdDraft:null });
+      v.cancelEdit = set({sdEdit:false,sdDraft:null});
+      v.sdEditToggle = async function(){if(!editing){self.setState({sdEdit:true,sdDraft:structuredClone(sh)});return;}const draft=self.state.sdDraft;
+        for(let j=0;j<draft.ex.length;j++)for(let i=0;i<draft.ex[j].sets.length;i++){const a=draft.ex[j].sets[i],old=sh.ex[j].sets[i];if(JSON.stringify(a)===JSON.stringify(old))continue;if(!old.done || !Number.isFinite(a.w) || a.w<0 || !Number.isInteger(a.r) || a.r<1 || !(a.rir===null || (Number.isInteger(a.rir)&&a.rir>=0&&a.rir<=4))){self.toast('Enter valid weight, reps and optional RIR');return;}}
+        const patch=self.dsPatch({history:D.history.map(h=>h.id===sh.id?draft:h)}),next=Object.assign({},self.state,patch);
+        try{await window.__better90Storage.save(self.snapshot(next));self.setState(Object.assign(patch,{sdEdit:false,sdDraft:null}));self.toast('Changes saved');}catch(err){self.toast('Save failed. Changes were not applied.');}
+      };
+      const patchSet = function(j, i, p){const draft=structuredClone(self.state.sdDraft);draft.ex[j].sets[i]=Object.assign({},draft.ex[j].sets[i],p);self.setState({sdDraft:draft});};
+      const numOr = function(x){ const n = Number(String(x).replace(',', '.')); return x === '' ? null : isNaN(n) ? 'invalid' : n; };
+      v.sdEx = (editing && st.sdDraft ? st.sdDraft : sh).ex.map(function(e, j){ return { name: (EX[e.id]?.name || e.name || e.id) + (e.substitution?' → '+e.substitution.name:''), rx: rxText(e.rx) + ' · RIR ' + e.rx.rirMin + '–' + e.rx.rirMax,
+        sets: e.sets.map(function(s, i){ return { n:i + 1, view:!editing || !s.done, edit:editing && s.done, text: s.done ? (s.performedAs ? s.performedAs + ': ' : '') + setTxt(e.id, s) + ' · RIR ' + rirTxt(s.rir) : (s.skip ? 'Skipped' : 'Not done'), drops:(s.drops||[]).map((d,k)=>({label:'Drop '+(k+1)+' · '+d.w+' kg × '+d.r+' · RIR '+d.rir})), style:'display:flex;font-size:15px;' + (s.done ? '' : 'color:#6B717A'),
+          w: s.w == null ? '' : String(s.w), r: s.r == null ? '' : String(s.r), rir: s.rir == null ? '' : String(s.rir),
+          onW: function(ev){ patchSet(j, i, { w: numOr(ev.target.value) }); }, onR: function(ev){ patchSet(j, i, { r: numOr(ev.target.value) }); }, onRir: function(ev){ patchSet(j, i, { rir: numOr(ev.target.value) }); } }; }) }; });
+      v.copySession = function(){ self.copy(self.md(sh)); };
+      v.askDelete = set({ sheet:'confirm', cf:'delete' });
+    }
+
+    // ---- settings
+    v.startDate = D.start; v.onStart = function(ev){ if (ev.target.value) self.up(self.dsPatch({ start: ev.target.value })); };
+    v.cyclePhase = function(){ self.up(self.dsPatch({ phase: ((D.phase || 0) + 1) % 3 })); };
+    const bAge = st.lastBackup ? Math.floor((Date.now() - st.lastBackup) / DAY) : null;
+    v.backupStatus = st.lastBackup ? (bAge === 0 ? 'Today' : bAge + ' d ago') : 'Never';
+    v.doBackup = function(){ self.backup(); };
+    v.exportRestoreRollback=async function(){try{const data=await window.__better90Storage.exportRestoreRollback();if(!data){self.toast('No pre-restore rollback found');return;}const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='better90-before-restore.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(err){self.toast('Could not export rollback');}};
+    v.restSoundCls=D.restSound?'on':'';v.restSoundAria=D.restSound?'true':'false';v.toggleRestSound=function(){const enabled=!self.ds().restSound;if(enabled){try{const Audio=window.AudioContext||window.webkitAudioContext;if(Audio){self.audioCtx=self.audioCtx||new Audio();self.audioCtx.resume().catch(()=>{});}}catch(_){}}self.up(self.dsPatch({restSound:enabled}));};
+    v.onRecoveryFile=function(ev){const file=ev.target.files?.[0];if(!file)return;const rd=new FileReader();rd.onload=async function(){try{if(self.state.demo)throw new Error('Switch off demo data first.');const rec=JSON.parse(String(rd.result)),result=window.__better90Recovery.mergeRecovery(self.ds(),rec,TEMPLATES.UA,EX);if(result.alreadyPresent){self.toast('Upper A for that date already exists; nothing changed.');return;}if(!confirm('Merge the recovered Upper A on '+rec.session_date+' into Cycle '+rec.cycle+'? Duration and cardio details remain unknown. Existing workouts and photos will be kept.'))return;const patch=self.dsPatch(result.data);await window.__better90Storage.save(self.snapshot(Object.assign({},self.state,patch)));self.setState(patch);self.toast('Upper A recovered');}catch(error){self.toast(error.message||'Recovery failed; data unchanged');}};rd.readAsText(file);ev.target.value='';};
+    v.currentCycle=Number(D.cycle)||2;v.setCycle=function(ev){const n=Number(ev.target.value);if(Number.isInteger(n)&&n>0)self.up(self.dsPatch({cycle:n}));};
+    v.onCoachFile=function(ev){const f=ev.target.files&&ev.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=function(){try{const c=window.__better90Coach.validateCoachTargets(JSON.parse(String(rd.result)));self.up(self.dsPatch({coachTargets:c}));self.toast('Coach targets imported');}catch(e){self.toast('Invalid coach target file');}};rd.readAsText(f);ev.target.value='';};
+    v.removeCoach=function(){if(confirm('Remove imported coach targets?'))self.up(self.dsPatch({coachTargets:null}));};
+    v.onRestoreFile = function(ev){ const f = ev.target.files && ev.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = function(){ try { const d = window.__better90Storage.parseBackup(JSON.parse(String(rd.result))); if(d.schema!==3 && (d.demo !== self.state.demo || d.workouts.some(w => w.ex.some(e => !EX[e.id]))))throw new Error('Incompatible backup'); self.setState({ pending:d, sheet:'confirm', cf:'restore' }); } catch (x) { self.toast('Invalid backup. Your data is unchanged.'); } }; rd.readAsText(f); ev.target.value = ''; };
+    v.openCredits = set({ sheet:'credits' }); v.askClear = set({ sheet:'confirm', cf:'clear' }); v.openJump = set({ sheet:'jump' });
+    v.demoCls = st.demo ? 'on' : ''; v.demoAria = st.demo ? 'true' : 'false';
+    v.toggleDemo = function(){ if (wk) { self.toast('Finish or discard the workout first'); return; } self.up({ demo: !st.demo }); self.toast(st.demo ? 'Showing your real data' : 'Showing demo data'); };
+    v.advEx = Object.keys(EX).map(function(id){ const c = (D.cfg || {})[id] || {}; return { name:EX[id].name, val: c.seat || (self.photoFor(id) ? 'Not set' : 'Needs photo'), open: function(){ self.up({ sheet:'details', dtId:id, phEx:id }); } }; });
+    const s0 = piso(D.start); v.phases = PHASES.map(function(p, i){ return { name:p.name, val: fmtD(iso(addD(s0, i * 30))) + ' – ' + fmtD(iso(addD(s0, i * 30 + 29))) + (i === (D.phase || 0) ? ' · now' : '') }; });
+
+    // ---- sheets
+    v.sheetOn = !!st.sheet && st.sheet !== 'photo';
+    v.closeSheet = set({ sheet:null, cf:null, pending:null });
+    v.shExerciseList=st.sheet==='exerciseList' && !!wk;v.shExerciseProgress=st.sheet==='exerciseProgress'; v.shRir = st.sheet === 'rir'; v.shFinish = st.sheet === 'finish' && !!wk; v.shCardio = st.sheet === 'cardio'; v.shConfirm = st.sheet === 'confirm'; v.shSubstitute = st.sheet === 'substitute' && !!wk;
+    if(v.shSubstitute){const exercise=wk.ex[wk.i], draft=st.subDraft||{}, choices={csr:['Low row machine','Seated cable row','Single-arm chest-supported cable row'],pdf:['Alternative pectoral fly machine','Cable chest fly'],ezc:['EZ bar spider curl','Wall-supported dumbbell curl']};
+      const patchDraft=function(p){self.up({subDraft:Object.assign({},self.state.subDraft,p)});}; v.subName=draft.name||'';v.setSubName=ev=>patchDraft({name:ev.target.value});v.setSubReason=ev=>patchDraft({reason:ev.target.value});
+      v.substituteChoices=(choices[exercise.id]||[]).map(name=>({name,choose:()=>patchDraft({name})})); v.subReasons=['Equipment occupied','Equipment unavailable','Equipment setup issue','Discomfort','Personal preference','Other'].map(name=>({name,selected:name===draft.reason}));
+      v.subLoading=draft.loading||''; v.setSubLoading=ev=>patchDraft({loading:ev.target.value});v.subUnilateralLabel=draft.unilateral?'On':'Off';v.toggleSubUnilateral=()=>patchDraft({unilateral:!self.state.subDraft.unilateral});
+      v.subSets=draft.sets;v.subLo=draft.lo;v.subHi=draft.hi;v.subRest=draft.rest;
+      v.setSubSets=ev=>patchDraft({sets:ev.target.value});v.setSubLo=ev=>patchDraft({lo:ev.target.value});v.setSubHi=ev=>patchDraft({hi:ev.target.value});v.setSubRest=ev=>patchDraft({rest:ev.target.value});
+      v.confirmSubstitute=function(){const w=self.state.wk,d=self.state.subDraft,name=(d.name||'').trim(),count=Number(d.sets),lo=Number(d.lo),hi=Number(d.hi),rest=Number(d.rest);if(!name||name.length>120||![count,lo,hi,rest].every(Number.isInteger)||count<1||count>10||lo<1||hi<lo||rest<0||rest>3600){self.toast('Check the exercise and prescription');return;}const exs=w.ex.slice(),ex=Object.assign({},exs[w.i]);if(ex.sets.slice(count).some(s=>s.done||s.skip)){self.toast('Cannot remove sets already recorded');return;}const sets=ex.sets.slice(0,count);while(sets.length<count)sets.push({w:null,r:null,rir:null,done:false,skip:false});ex.originalRx=ex.originalRx||Object.assign({},ex.rx);ex.rx=Object.assign({},ex.rx,{sets:count,lo,hi,rest});ex.sets=sets;ex.substitution={name,reason:d.reason||'',loading:d.loading||'',unilateral:!!d.unilateral};exs[w.i]=ex;self.up({wk:Object.assign({},w,{ex:exs,ed:null,sides:false}),sheet:null});};
+      v.subCanUndo=!!exercise.substitution && !exercise.sets.some(s=>s.done && s.performedAs);v.undoSubstitute=function(){const w=self.state.wk,exs=w.ex.slice(),ex=Object.assign({},exs[w.i]),rx=ex.originalRx||ex.rx;if(ex.sets.slice(rx.sets).some(s=>s.done||s.skip)){self.toast('Cannot remove recorded sets');return;}ex.sets=ex.sets.slice(0,rx.sets);while(ex.sets.length<rx.sets)ex.sets.push({w:null,r:null,rir:null,done:false,skip:false});ex.rx=rx;delete ex.originalRx;delete ex.substitution;exs[w.i]=ex;self.up({wk:Object.assign({},w,{ex:exs,ed:null}),sheet:null});};
+    }
+    v.shCredits = st.sheet === 'credits'; v.shPick = st.sheet === 'pick' && !!st.phEx; v.shJump = st.sheet === 'jump';
+    v.shDetails = st.sheet === 'details' && !!EX[st.dtId];
+    v.shPhoto = st.sheet === 'photo' && !!st.phEx && !!this.photoFor(st.phEx);
+    v.onPhotoFile = function(ev){ const f = ev.target.files && ev.target.files[0]; self.onPhoto(f); ev.target.value = ''; };
+    if (v.shPhoto) { const ph = this.photoFor(st.phEx); v.phTitle = EX[st.phEx].name; v.phImg = ph.url; v.phAlt = ph.alt; v.phCredit = ph.credit; v.phNote = EX[st.phEx].note || 'Machine ' + EX[st.phEx].m + ' at your gym. Reference photo; your machine may look different.'; }
+    if (st.phEx) v.pkText = EX[st.phEx].name + ' has no licensed reference photo yet. A photo of the machine at your gym is best. It stays on this iPhone.';
+    if (v.shDetails) { const id = st.dtId, ex = EX[id], ph = this.photoFor(id), c = (D.cfg || {})[id] || {};
+      v.dtName = ex.name; v.dtMachine = 'Machine ' + ex.m + (ex.uni ? ' · one set covers both sides' : '') + (ex.note ? ' · ' + ex.note : '');
+      v.dtHasImg = !!ph; v.dtNoImg = !ph; v.dtImg = ph ? ph.url : ''; v.dtAlt = ph ? ph.alt : '';
+      v.dtZoom = set({ sheet:'photo', phEx:id }); v.dtLoad = ex.load; v.dtSeat = c.seat || ''; v.dtStep = c.step || ''; v.dtCues = ex.cues;
+      const setCfg = function(p){ const cfg = Object.assign({}, self.ds().cfg || {}); cfg[id] = Object.assign({}, cfg[id] || {}, p); self.up(self.dsPatch({ cfg:cfg })); };
+      v.isCrunchSetup=id==='crunch';v.approvedCrunchLabel=c.approvedAlternative?'On':'Off';v.toggleApprovedCrunch=()=>setCfg({approvedAlternative:!c.approvedAlternative});
+      v.dtConvention=c.loading||'';v.contextLabel=c.confirmed?'Equipment setup confirmed':'Confirm equipment setup';v.onConvention=ev=>setCfg({loading:ev.target.value,confirmed:false});
+      v.confirmContext=function(){const latest=(self.ds().cfg||{})[id]||{};if(!(latest.loading||'').trim()){self.toast('Enter the loading convention first');return;}setCfg({confirmed:true});self.toast('Equipment setup confirmed');};
+      v.onSeat = function(ev){ setCfg({ seat: ev.target.value,confirmed:false }); }; v.onStep = function(ev){ setCfg({ step: ev.target.value }); };
+      const wkE = wk ? wk.ex.find(function(x){ return x.id === id; }) : null; const pain = wkE ? wkE.pain : false;
+      v.painCls = pain ? 'on' : ''; v.painAria = pain ? 'true' : 'false';
+      v.togglePain = function(){ if (!wk || !wkE) { self.toast('Discomfort is recorded during a workout'); return; } const exs = wk.ex.map(function(x){ return x.id === id ? Object.assign({}, x, { pain: !x.pain }) : x; }); self.up({ wk: Object.assign({}, wk, { ex:exs }) }); };
+      const hs = D.history.filter(function(h){ return h.ex.some(function(x){ return x.id === id && x.sets.some(function(s){ return s.done; }); }); }).slice(-3).reverse();
+      v.dtHist = hs.length ? hs.map(function(h){ const x = h.ex.find(function(y){ return y.id === id; }); return fmtD(h.date) + ' · ' + x.sets.filter(function(s){ return s.done; }).map(function(s){ return (ex.bw ? 'BW' : String(s.w).replace(/\.0$/, '')) + '×' + s.r; }).join(', '); }) : ['No history yet']; }
+    if (v.shPhoto || st.sheet === 'details') v.dtZoom = v.dtZoom || function(){};
+    v.credits = Object.keys(PHOTOS).map(function(k){ const p = PHOTOS[k]; const parts = p.credit.split(' · '); return { what: parts[0].replace(/[“”]/g, ''), who: parts.slice(1).join(' · ') }; });
+    // cardio sheet
+    const ca = st.ca || {}; const sport = ca.type === 'Padel' || ca.type === 'Tennis';
+    v.caTypes = CA_TYPES.map(function(x){ return { label:x, cls: ca.type === x ? 'on' : '', pick: function(){ self.setState({ ca: Object.assign({}, ca, { type:x, min: (x === 'Padel' || x === 'Tennis') ? 90 : (x === 'Walking' ? 10 : 20) }) }); } }; });
+    v.caNeedsDur = ca.type !== 'Full recovery'; v.caIsSport = sport;
+    v.caDurs = (sport ? [45, 60, 90, 120] : [10, 15, 20, 25, 30]).map(function(m){ return { label:m + ' min', cls: ca.min === m ? 'on' : '', pick: function(){ self.setState({ ca: Object.assign({}, ca, { min:m }) }); } }; });
+    v.caInts = ['Easy','Moderate','Hard'].map(function(x){ return { label:x, cls: ca.int === x ? 'on' : '', pick: function(){ self.setState({ ca: Object.assign({}, ca, { int: ca.int === x ? null : x }) }); } }; });
+    v.caDis = !ca.type;
+    v.saveCardio = function(){ if (ca.type === 'Full recovery') { self.up(Object.assign(self.dsPatch({ recovery: todayIso }), { sheet:null })); self.toast('Full recovery day'); return; }
+      const acts = D.acts.concat([{ id:'a' + Date.now(), type:ca.type, min:ca.min, int:ca.int, date:todayIso, demo:st.demo }]); self.up(Object.assign(self.dsPatch({ acts:acts }), { sheet:null })); self.toast(ca.type + ' · ' + ca.min + ' min logged'); };
+    // confirm sheet
+    const CF = {
+      discard: { t:'Discard this workout?', x:'The sets you logged in this unfinished workout will be deleted. This cannot be undone.', b:'Discard workout', go: function(){ self.up({ wk:null, rest:null, sheet:null, cf:null, screen:'home' }); self.toast('Workout discarded'); } },
+      delete: { t:'Delete this workout?', x: sh ? SESS[sh.sid].name + ' on ' + fmtD(sh.date) + ' will be removed from history. This cannot be undone.' : '', b:'Delete workout', go: function(){ self.up(Object.assign(self.dsPatch({ history: D.history.filter(function(h){ return h.id !== st.sess; }) }), { sheet:null, cf:null, screen:'progress' })); self.toast('Workout deleted'); } },
+      clear: { t:'Clear all workout history?', x:'Every saved workout is deleted from this iPhone. Export a backup first if you might need it. This cannot be undone.', b:'Clear history', go: function(){ self.up(Object.assign(self.dsPatch({ history:[], acts:[] }), { sheet:null, cf:null })); self.toast('History cleared'); } },
+      restore: { t:'Restore this backup?', x: st.pending ? (st.pending.schema===3 ? (d=>`${d.state.dsReal.history.length} workouts · ${Object.keys(d.photos||{}).length} photos · ${d.state.wk?'unfinished workout included':'no unfinished workout'}. Current data is retained in a rollback copy. Existing photos are kept; missing photos are added.`)(st.pending) : st.pending.workouts.length+' workouts and settings will be replaced; the active workout will be discarded. Existing photos are kept; missing photos are added.') : '', b:'Replace and restore', go: async function(){ const d=st.pending,s=d.settings||{};const patch=d.schema===3?Object.assign({},d.state,{screen:d.state.cardioDraft?'postCardio':'home',sheet:null,cf:null,pending:null}):Object.assign(self.dsPatch({history:d.workouts,acts:d.activities||[],start:s.startDate||D.start,timelineFixed121:true,phase:s.phase||0,next:s.next||'UA',cfg:s.exerciseSetup||{},cycle:s.cycle||D.cycle||2,coachTargets:s.coachTargets===undefined?D.coachTargets:s.coachTargets}),{sheet:null,cf:null,pending:null,wk:null,rest:null,sum:null});const next=Object.assign({},self.state,patch);try{const photos=await window.__better90Storage.restore({demo:next.demo,dsDemo:next.dsDemo,dsReal:next.dsReal,wk:next.wk,rest:next.rest,fastDay:next.fastDay,lastBackup:next.lastBackup,sum:next.sum,cardioDraft:next.cardioDraft||null},d.photos);self.setState(Object.assign(patch,{photos}));self.toast('Backup restored');}catch(err){self.toast('Restore failed; existing data was not replaced');} } }
+    };
+    const cf = CF[st.cf] || CF.discard; v.cfTitle = cf.t; v.cfText = cf.x; v.cfBtn = cf.b; v.cfGo = cf.go;
+    // jump
+    const J = ['Home · next workout','Home · unfinished workout','Home · cardio after training','Recovery day','Workout selection','Workout overview with photos','Active · before first set','Active · completed sets','Rest timer','Photo enlarged','Exercise setup and details','Shortened workout confirmation','Review and save','Progress overview','History','Session detail and edit','Settings','Advanced settings','Cardio and sport logging'];
+    v.jumps = J.map(function(l, i){ return { n: p2(i + 1), label:l, go: function(){ self.scenario(i + 1); } }; });
+    const JS = ['Empty history','First time on an exercise','Previous performance expanded','Completed set','Skipped set','Unfinished workout','Shortened workout in history','Fasting enabled','Hard padel logged','Full recovery day'];
+    v.jumpStates = JS.map(function(l, i){ return { n: 'S' + (i + 1), label:l, go: function(){ self.scenario('s' + (i + 1)); } }; });
+    v.toastOn = !!st.toast; v.toastText = st.toast || '';
+    return v;
+  }
+}
+</script><script>(function(){
+const SVGNS='http://www.w3.org/2000/svg';
+const WHOLE=/^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+function look(scope,p){p=p.trim();if(p==='true')return true;if(p==='false')return false;if(/^-?\d+(\.\d+)?$/.test(p))return +p;
+ const parts=p.split('.');let v=scope[parts[0]];for(let i=1;i<parts.length;i++){if(v==null)return undefined;v=v[parts[i]];}return v;}
+function interp(s,scope){return s.replace(/\{\{\s*([^}]+?)\s*\}\}/g,(_,p)=>{const v=look(scope,p);return v==null?'':String(v);});}
+function build(node,scope,ns){const out=[];
+ node.childNodes.forEach(ch=>{
+  if(ch.nodeType===3){if(ch.textContent.includes('{{'))out.push(document.createTextNode(interp(ch.textContent,scope)));else out.push(document.createTextNode(ch.textContent));return;}
+  if(ch.nodeType!==1)return;
+  const tag=ch.localName;
+  if(tag==='sc-if'){if(look(scope,ch.getAttribute('value').match(WHOLE)[1]))out.push(...build(ch,scope,ns));return;}
+  if(tag==='sc-for'){const list=look(scope,ch.getAttribute('list').match(WHOLE)[1])||[];const as=ch.getAttribute('as');
+   list.forEach((it,i)=>{const s=Object.create(scope);s[as]=it;s.$index=i;out.push(...build(ch,s,ns));});return;}
+  const myns=(tag==='svg'||ns===SVGNS)?SVGNS:null;
+  const el=myns?document.createElementNS(SVGNS,tag):document.createElement(tag);
+  let value;
+  for(const a of ch.attributes){const name=a.name,val=a.value;if(name.startsWith('hint-'))continue;const m=val.match(WHOLE);
+   if(name.startsWith('on')){if(m){const fn=look(scope,m[1]);if(typeof fn==='function'){let ev=name.slice(2);if(ev==='change'&&!(tag==='input'&&ch.getAttribute('type')==='file'))ev='input';el.addEventListener(ev,e=>fn(e));}}continue;}
+   if(m){const v=look(scope,m[1]);if(name==='disabled'){if(v)el.setAttribute('disabled','');continue;}if(name==='value'){value=v==null?'':String(v);continue;}if(v===false||v==null)continue;el.setAttribute(name,v===true?'':String(v));continue;}
+   if(name==='value'){value=val.includes('{{')?interp(val,scope):val;continue;}
+   el.setAttribute(name,val.includes('{{')?interp(val,scope):val);}
+  build(ch,scope,myns).forEach(n=>el.appendChild(n));
+  if(value!==undefined){el.value=value;if(tag==='input')el.setAttribute('value',value);}
+  out.push(el);});
+ return out;}
+let comp,root,lastScreen,pending=false,cbs=[];
+function render(){const active=document.activeElement;if(active && (active.tagName==='INPUT'||active.tagName==='TEXTAREA') && active.type!=='file') return; const vals=comp.renderVals();const ae=document.activeElement;const fid=ae&&ae.id;
+ const sel=(fid&&ae.selectionStart!=null)?[ae.selectionStart,ae.selectionEnd]:null;
+ const scrolls=[...root.querySelectorAll('.scroll')].map(e=>e.scrollTop);
+ root.replaceChildren(...build(document.getElementById('tpl').content,Object.assign({},vals),null));
+ const sc=[...root.querySelectorAll('.scroll')];
+ if(comp.state.screen===lastScreen&&sc.length===scrolls.length)sc.forEach((e,i)=>e.scrollTop=scrolls[i]);
+ lastScreen=comp.state.screen;
+ if(fid){const n=document.getElementById(fid);if(n&&n.tagName!=='BUTTON'){n.focus();if(sel&&n.setSelectionRange)try{n.setSelectionRange(sel[0],sel[1]);}catch(e){}}}}
+function queue(cb){if(cb)cbs.push(cb);if(!pending){pending=true;queueMicrotask(()=>{pending=false;render();const c=cbs;cbs=[];c.forEach(f=>f());});}}
+class DCLogic{constructor(p){this.props=p||{};this.state={};}
+ setState(p,cb){const patch=typeof p==='function'?p(this.state,this.props):p;this.state=Object.assign({},this.state,patch);queue(cb);}
+ forceUpdate(cb){queue(cb);}}
+const Component=new Function('DCLogic',document.getElementById('code').textContent+'\n;return Component;')(DCLogic);
+root=document.getElementById('root');
+(async function(){try { window.__better90Storage = await import('./storage.js'); window.__better90Targets=await import('./targets.js'); window.__better90Coach=await import('./coach-targets.js'); window.__better90Cycles=await import('./cycles.js');window.__better90Recovery=await import('./recovery.js'); window.__better90Saved = await window.__better90Storage.initialize(); comp=new Component({}); window.__c=comp; render(); lastScreen=comp.state.screen; if(comp.componentDidMount) comp.componentDidMount(); if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});if(window.visualViewport){const fit=()=>{const app=document.querySelector('.app');if(!app)return;const keyboard=innerHeight-window.visualViewport.height>150;app.style.height=window.visualViewport.height+'px';app.classList.toggle('keyboard-open',keyboard);};window.visualViewport.addEventListener('resize',fit);document.addEventListener('focusin',ev=>{if(ev.target.matches('input,textarea'))setTimeout(()=>{const card=ev.target.closest('.card');if(card&&window.visualViewport&&innerHeight-window.visualViewport.height>150)card.scrollIntoView({block:'end'});},300);});} } catch(e) { root.textContent = 'Better 90 could not safely open your data. Your original records have not been changed. ' + e.message; }})();
+})();
+</script></body></html>
+
+

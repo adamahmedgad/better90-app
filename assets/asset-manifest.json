@@ -1,0 +1,162 @@
+{
+  "photos": [
+    {
+      "file": "incline-chest-press.jpg",
+      "asset": "f1508288e76a9e02eb431c51791b3650",
+      "commons_file": "Chest Incline.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Chest_Incline.jpg",
+      "author": "Aliva Sahoo",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": "cropped",
+      "used_for": "Incline Machine Chest Press (07)",
+      "status": "Use until Adam photographs machine 07"
+    },
+    {
+      "file": "lat-pulldown.jpg",
+      "asset": "c70ad639d7449afc3887470d3e2b622b",
+      "commons_file": "Lat pulldown machine 20180112.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Lat_pulldown_machine_20180112.jpg",
+      "author": "Santeri Viinamäki",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": "cropped",
+      "used_for": "Lat Pulldown (09)",
+      "status": "OK"
+    },
+    {
+      "file": "pec-deck.jpg",
+      "asset": "718ea069d720cd44c12c8649df5b4227",
+      "commons_file": "Pec deck Fly.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Pec_deck_Fly.jpg",
+      "author": "Aliva Sahoo",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": "cropped",
+      "used_for": "Pec Deck (21)",
+      "status": "Wall mural behind machine; replace with Adam’s photo when possible"
+    },
+    {
+      "file": "dual-adjustable-pulley.jpg",
+      "asset": "b9e6c030b79e9d109759f6485a9e2283",
+      "commons_file": "Functional Trainer Exercise Machine at Gym.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Functional_Trainer_Exercise_Machine_at_Gym.jpg",
+      "author": "KeepActive Australia",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": "cropped",
+      "used_for": "Cable station (18/19): lateral raise, reverse fly, pushdown, rope crunch, cross-body triceps",
+      "status": "Straight-bar and rope attachments not shown"
+    },
+    {
+      "file": "ez-curl-bar.jpg",
+      "asset": "baa5ef35a18dea1d37ac1c50bef7ed9c",
+      "commons_file": "Curl-Hantel - SZ-Hantel.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Curl-Hantel_-_SZ-Hantel.jpg",
+      "author": "ch ivk (de.wikipedia)",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "modified": "cropped",
+      "used_for": "Wall-Supported EZ Curl, Reverse EZ Curl (02)",
+      "status": "OK"
+    },
+    {
+      "file": "leg-extension.jpg",
+      "asset": "3916e54d1690f832c1603aefc800fc08",
+      "commons_file": "Leg Extension.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Leg_Extension.jpg",
+      "author": "Aliva Sahoo",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": "cropped",
+      "used_for": "Leg Extension (16)",
+      "status": "OK"
+    },
+    {
+      "file": "dumbbell-rack.jpg",
+      "asset": "73df9465e0643c4a01b2fa4e30bbfff3",
+      "commons_file": "Dumbbells on rack 20180112.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Dumbbells_on_rack_20180112.jpg",
+      "author": "Santeri Viinamäki",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": "cropped",
+      "used_for": "Calf Raise: standing support + dumbbell (not a calf machine)",
+      "status": "OK"
+    },
+    {
+      "file": "dumbbells-pair.jpg",
+      "asset": "f117315f2d8dbc2cd070fea1cd7715e9",
+      "commons_file": "Pair of 8kg dumbbells (Unsplash).jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Pair_of_8kg_dumbbells_(Unsplash).jpg",
+      "author": "Cyril Saulnier",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "modified": "cropped",
+      "used_for": "Dumbbell Romanian Deadlift (06)",
+      "status": "OK"
+    },
+    {
+      "file": "leg-press.jpg",
+      "asset": "18b393ac7a7accfc23779bfa6c5b9787",
+      "commons_file": "Leg press machine.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Leg_press_machine.jpg",
+      "author": "Teemeah",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": "cropped",
+      "used_for": "Leg Press (13)",
+      "status": "OK"
+    },
+    {
+      "file": "pull-up-station.jpg",
+      "asset": "4da81b92d4bdf330f8c694d1e3d7250a",
+      "commons_file": "Dip and pull-up machine.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Dip_and_pull-up_machine.jpg",
+      "author": "Teemeah",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": "cropped",
+      "used_for": "Hanging Knee Raise (30)",
+      "status": "Cropped to remove a person in the background"
+    },
+    {
+      "file": "flat-bench.jpg",
+      "asset": "0ddb191e7d7df749f683226f0dd2c718",
+      "commons_file": "Weight lifting bench 20180112.jpg",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Weight_lifting_bench_20180112.jpg",
+      "author": "Santeri Viinamäki",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "modified": "cropped",
+      "used_for": "Dumbbell Wrist Extension (06): bench + dumbbell",
+      "status": "OK"
+    }
+  ],
+  "needs_adams_photo": [
+    {
+      "exercise": "Chest-Supported Row",
+      "machine": "05"
+    },
+    {
+      "exercise": "Hack Squat",
+      "machine": "12"
+    },
+    {
+      "exercise": "Lying Leg Curl",
+      "machine": "11"
+    },
+    {
+      "exercise": "Flat Machine Chest Press",
+      "machine": "20"
+    },
+    {
+      "exercise": "Machine Preacher Curl",
+      "machine": "04"
+    },
+    {
+      "exercise": "Machine Hip Thrust",
+      "machine": "17"
+    }
+  ]
+}

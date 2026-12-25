@@ -1,0 +1,16 @@
+{
+  "app": "BETTER 90",
+  "schema": 1,
+  "cycle": 2,
+  "targets": [{
+    "workout": "UB",
+    "exercise": "lpd",
+    "weight": 45,
+    "loading": "weight stack, kg",
+    "repsMin": 8,
+    "repsMax": 12,
+    "setTargets": [{"set": 1, "repsMin": 8, "repsMax": 12}],
+    "decision": "maintain",
+    "explanation": "Example only: use controlled repetitions."
+  }]
+}
